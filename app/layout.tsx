@@ -1,0 +1,44 @@
+import type { Metadata } from "next";
+import { Poppins, JetBrains_Mono } from "next/font/google";
+import "./globals.css";
+
+const poppins = Poppins({
+  variable: "--font-poppins",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://regalsystemstech.com"),
+  title: {
+    default: "Regal Systems: Coding Your Ideas",
+    template: "%s | Regal Systems",
+  },
+  description:
+    "Regal Systems builds for two kinds of ambition: indie game studios shipping the next great game, and founders shipping the next great product.",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="en"
+      className={`${poppins.variable} ${jetbrainsMono.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col font-display bg-bg text-text">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-gold focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-gold-ink focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2"
+        >
+          Skip to main content
+        </a>
+        {children}
+      </body>
+    </html>
+  );
+}

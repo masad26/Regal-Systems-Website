@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f2f3f8;
+  --surface: #ffffff;
+  --surface-sunken: #e7e9f2;
+  --text: #1b1f33;
+  --text-muted: #565b76;
+  --text-faint: #585d78;
+  --border: #dddfea;
+  --brand: #2f3a65;
+  --brand-ink: #ffffff;
+  --brand-soft: #e3e6f1;
+  --gold: #a9812e;
+  --gold-ink: #1b1f33;
+  --gold-soft: #f3ead3;
+  /* Darker than --gold: WCAG AA (4.5:1+) for gold used as small text,
+     measured against --surface-sunken (the darkest surface it appears on),
+     not just white. --gold itself stays the exact brand hex from
+     brand-assets/ and is used for backgrounds/large text/CTAs, where it
+     already passes. */
+  --gold-text: #7a5e1c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c0f1e;
+    --surface: #161a31;
+    --surface-sunken: #10132480;
+    --text: #edeef6;
+    --text-muted: #9fa4c0;
+    --text-faint: #8288a8;
+    --border: #262b49;
+    --brand: #8892cc;
+    --brand-ink: #0c0f1e;
+    --brand-soft: #1c2140;
+    --gold: #dcb56c;
+    --gold-ink: #201804;
+    --gold-soft: #262010;
+    /* Dark mode's --gold already clears 4.5:1 on dark surfaces, so reuse it. */
+    --gold-text: #dcb56c;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-faint: var(--text-faint);
+  --color-border: var(--border);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-text: var(--gold-text);
+  --font-display: var(--font-poppins);
+  --font-mono: var(--font-jetbrains);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-gold-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-rise {
+  opacity: 0;
+  animation: rise 0.7s ease forwards;
+}
+
+.cursor-blink {
+  animation: blink 1s steps(1) infinite;
+}

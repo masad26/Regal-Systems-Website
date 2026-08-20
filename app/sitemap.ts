@@ -1,0 +1,28 @@
+import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo/constants";
+import { caseStudies } from "@/content/case-studies";
+
+const staticRoutes = [
+  "",
+  "/game-development-outsourcing",
+  "/startup-app-development",
+  "/case-studies",
+  "/pricing",
+  "/estimator",
+  "/contact",
+];
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date();
+
+  return [
+    ...staticRoutes.map((route) => ({
+      url: `${SITE_URL}${route}`,
+      lastModified: now,
+    })),
+    ...caseStudies.map((cs) => ({
+      url: `${SITE_URL}/case-studies/${cs.slug}`,
+      lastModified: now,
+    })),
+  ];
+}
