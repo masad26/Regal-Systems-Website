@@ -129,7 +129,7 @@ Full conventions, including the SEO enforcement rules and git workflow, are in [
 | Lint | `npm run lint` | Works (`eslint-config-next`); fixed a `react-hooks/set-state-in-effect` error in `hero-eyebrow.tsx` |
 | Run tests (estimator + contact flows) | `npx playwright test` | Not set up — no test files or Playwright config committed yet; both flows were manually verified end-to-end via an ad hoc Playwright script during development |
 | Dev server + `/admin` | `npm run dev` | Once Payload is installed, `/admin` will be served from the same command — no separate CMS process |
-| Deploy | push to `main` → Vercel auto-deploys | Not connected yet — no Vercel project or `main` branch exists |
+| Deploy | push to `main` → Vercel auto-deploys | Live — Vercel project imported from `masad26/Regal-Systems-Website`, domain `regalsystemstech.com` registered/managed at Hostinger with DNS pointed at Vercel (apex `A` record, `www` `CNAME`), SSL auto-provisioned, site confirmed running in production |
 
 Update the "Status" column as each item actually gets exercised — don't let it drift back to aspirational.
 
