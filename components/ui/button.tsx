@@ -29,14 +29,33 @@ export function Button({
   arrow,
   className = "",
 }: ButtonProps) {
-  return (
-    <Link href={href} className={`${base} ${variants[variant]} ${className}`}>
+  const combinedClassName = `${base} ${variants[variant]} ${className}`;
+  const content = (
+    <>
       {children}
       {arrow && (
         <span className="text-xs transition-transform duration-200 group-hover:translate-x-1">
           →
         </span>
       )}
+    </>
+  );
+
+  // Plain anchor for same-page hash links: next/link's client-side transition
+  // doesn't reliably re-trigger the browser's native scroll-to-anchor when
+  // the pathname isn't changing (e.g. clicking #contact while already
+  // scrolled elsewhere on the same page).
+  if (href.startsWith("#")) {
+    return (
+      <a href={href} className={combinedClassName}>
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <Link href={href} className={combinedClassName}>
+      {content}
     </Link>
   );
 }

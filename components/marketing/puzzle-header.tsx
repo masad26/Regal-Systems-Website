@@ -1,12 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-
-const navLinks = [
-  { href: "#home", label: "Home" },
-  { href: "#game", label: "Game" },
-  { href: "#contact", label: "Contact" },
-];
+import { PuzzleNavLinks } from "@/components/marketing/puzzle-nav-links";
 
 export function PuzzleHeader() {
   return (
@@ -31,17 +26,7 @@ export function PuzzleHeader() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-text-muted hover:text-text"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
+        <PuzzleNavLinks />
 
         <Button href="#contact" arrow>
           Get in touch
