@@ -10,6 +10,7 @@ const staticRoutes = [
   "/pricing",
   "/estimator",
   "/contact",
+  "/puzzle",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
