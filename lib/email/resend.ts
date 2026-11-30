@@ -21,13 +21,15 @@ function getClient() {
 export async function sendLeadEmail(params: {
   subject: string;
   replyTo: string;
+  /** Overrides CONTACT_EMAIL_TO for this send (e.g. a page-specific inbox). */
+  to?: string;
   lines: { label: string; value: string }[];
 }) {
   const text = params.lines.map((l) => `${l.label}: ${l.value}`).join("\n");
 
   const { error } = await getClient().emails.send({
     from: FROM_EMAIL,
-    to: TO_EMAIL,
+    to: params.to || TO_EMAIL,
     replyTo: params.replyTo,
     subject: params.subject,
     text,
