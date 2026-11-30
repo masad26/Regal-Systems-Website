@@ -7,6 +7,8 @@ type ButtonProps = {
   variant?: "gold" | "ghost" | "ghost-invert";
   arrow?: boolean;
   className?: string;
+  /** Analytics hook: rendered as data-event for a future tracking script. */
+  event?: string;
 };
 
 const base =
@@ -28,6 +30,7 @@ export function Button({
   variant = "gold",
   arrow,
   className = "",
+  event,
 }: ButtonProps) {
   const combinedClassName = `${base} ${variants[variant]} ${className}`;
   const content = (
@@ -45,16 +48,17 @@ export function Button({
   // doesn't reliably re-trigger the browser's native scroll-to-anchor when
   // the pathname isn't changing (e.g. clicking #contact while already
   // scrolled elsewhere on the same page).
-  if (href.startsWith("#")) {
+  // Static files (e.g. a PDF) also get a plain anchor: they aren't routes.
+  if (href.startsWith("#") || /\.[a-z0-9]+$/i.test(href)) {
     return (
-      <a href={href} className={combinedClassName}>
+      <a href={href} className={combinedClassName} data-event={event}>
         {content}
       </a>
     );
   }
 
   return (
-    <Link href={href} className={combinedClassName}>
+    <Link href={href} className={combinedClassName} data-event={event}>
       {content}
     </Link>
   );

@@ -13,6 +13,9 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self' data:",
+  // YouTube embeds (click-to-load, privacy-enhanced domain only), e.g. the
+  // sample audit video on /d1-fix.
+  "frame-src https://www.youtube-nocookie.com",
   `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
