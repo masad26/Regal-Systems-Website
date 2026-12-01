@@ -74,6 +74,11 @@ app/
       page.tsx, actions.ts                # lead form ('use server' action via useActionState) — emails project details through lib/email/resend.ts; confirmation message branches on the selected service's billing type
     contact/
       page.tsx, actions.ts                # general contact form, same Resend delivery path
+    d1-audit/
+      page.tsx, actions.ts                # $500 standalone D1 Retention Audit landing page (not in nav). Offer settings in config/d1-audit.ts
+                                          # (price, hand-updated monthly cap, revalidates hourly), copy in content/d1-audit.ts, sections in
+                                          # components/marketing/audit-*. Deliberately audit-only: the fix sprint is pitched personally
+                                          # after the audit, never shown on this page. /d1-fix (the $1,500 bundle) is left untouched alongside it.
 components/
   marketing/       # site-header, hero (+ hero-eyebrow client component), pillars-strip,
                    # lanes-section, pricing-preview, cta-band, site-footer, case-study-card
