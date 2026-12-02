@@ -26,6 +26,10 @@ export function D1Footer() {
             </a>
             <span className="mx-2">·</span>© {new Date().getFullYear()} Regal Systems
             <span className="mx-2">·</span>
+            <a href="/privacy" className="hover:text-[#dcb56c]">
+              Privacy policy
+            </a>
+            <span className="mx-2">·</span>
             <CookieSettingsLink className="hover:text-[#dcb56c]" />
           </p>
         </div>

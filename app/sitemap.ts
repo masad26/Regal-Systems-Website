@@ -13,6 +13,7 @@ const staticRoutes = [
   "/puzzle",
   "/d1-fix",
   "/d1-audit",
+  "/privacy",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
