@@ -78,6 +78,9 @@ export function SiteFooter() {
               contact@regalsystemstech.com
             </a>
             <span>regalsystemstech.com</span>
+            <Link href="/privacy" className="hover:text-[#dcb56c]">
+              Privacy policy
+            </Link>
             <CookieSettingsLink className="hover:text-[#dcb56c]" />
           </span>
         </div>

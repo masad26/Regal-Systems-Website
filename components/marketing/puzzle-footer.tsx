@@ -1,3 +1,4 @@
+import { CookieSettingsLink } from "@/components/analytics/cookie-settings-link";
 import Image from "next/image";
 import { SOCIAL_LINKS } from "@/content/puzzle";
 
@@ -51,6 +52,10 @@ export function PuzzleFooter() {
               contact@regalsystemstech.com
             </a>
             <span>regalsystemstech.com</span>
+            <a href="/privacy" className="hover:text-[#dcb56c]">
+              Privacy policy
+            </a>
+            <CookieSettingsLink className="hover:text-[#dcb56c]" />
           </span>
         </div>
       </div>

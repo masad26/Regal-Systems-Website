@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import {
   CONSENT_EVENT,
@@ -42,7 +43,13 @@ export function CookieConsent() {
         We&rsquo;d like to use analytics cookies to see how visitors use this
         site, including recordings of page activity with anything you type
         hidden. Nothing is collected unless you accept, and the site works the
-        same either way.
+        same either way.{" "}
+        <Link
+          href="/privacy"
+          className="font-semibold underline underline-offset-4 hover:text-brand dark:hover:text-gold"
+        >
+          Privacy policy
+        </Link>
       </p>
       <div className="flex flex-wrap gap-2.5">
         <button

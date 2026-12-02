@@ -75,6 +75,10 @@ app/
       page.tsx, actions.ts                # lead form ('use server' action via useActionState) — emails project details through lib/email/resend.ts; confirmation message branches on the selected service's billing type
     contact/
       page.tsx, actions.ts                # general contact form, same Resend delivery path
+    privacy/
+      page.tsx                            # privacy policy: forms (Resend), PostHog analytics + recordings, cookie/storage table, processors, rights.
+                                          # Must stay in step with what the site actually collects; bump LAST_UPDATED when it changes.
+                                          # Linked from the consent banner and all three footers (site, d1, puzzle).
     d1-audit/
       page.tsx, actions.ts                # $500 standalone D1 Retention Audit landing page (not in nav). Offer settings in config/d1-audit.ts
                                           # (price, hand-updated monthly cap, revalidates hourly), copy in content/d1-audit.ts, sections in
