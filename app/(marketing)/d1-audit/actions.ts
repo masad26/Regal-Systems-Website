@@ -3,12 +3,18 @@
 import { sendLeadEmail } from "@/lib/email/resend";
 import { auditOffer, capacityFull } from "@/config/d1-audit";
 import { BUYING_INSTALLS_OPTIONS } from "@/content/d1-audit";
+import { leadContextLines } from "@/lib/analytics/lead-context-lines";
 
 export type AuditRequestState = {
   status: "idle" | "success" | "error";
   error?: string;
   name?: string;
   game?: string;
+  // Returned on success so the client can identify the lead in PostHog.
+  email?: string;
+  studio?: string;
+  buyingInstalls?: string;
+  gaveRetention?: boolean;
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -75,6 +81,7 @@ export async function submitAuditRequest(
         { label: "Main platform and country", value: platformCountry || "Not given" },
         { label: "Buying installs", value: buyingInstalls },
         { label: "Anything else", value: notes || "None" },
+        ...leadContextLines(formData),
       ],
     });
   } catch {
@@ -84,5 +91,13 @@ export async function submitAuditRequest(
     };
   }
 
-  return { status: "success", name, game };
+  return {
+    status: "success",
+    name,
+    game,
+    email,
+    studio,
+    buyingInstalls,
+    gaveRetention: Boolean(retention),
+  };
 }

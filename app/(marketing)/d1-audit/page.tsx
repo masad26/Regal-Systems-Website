@@ -9,6 +9,7 @@ import { AuditAccess } from "@/components/marketing/audit-access";
 import { AuditOffer } from "@/components/marketing/audit-offer";
 import { AuditForm } from "@/components/marketing/audit-form";
 import { D1Footer } from "@/components/marketing/d1-footer";
+import { SectionViewTracker } from "@/components/analytics/section-view-tracker";
 import { JsonLd } from "@/lib/seo/json-ld";
 import { organizationSchema } from "@/lib/seo/organization";
 import { serviceSchema } from "@/lib/seo/service";
@@ -116,6 +117,7 @@ export default function D1AuditPage() {
         </section>
       </main>
       <D1Footer />
+      <SectionViewTracker event="audit_section_viewed" />
       <JsonLd
         data={[
           organizationSchema(),
