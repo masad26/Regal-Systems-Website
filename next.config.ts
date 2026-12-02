@@ -17,6 +17,8 @@ const csp = [
   // sample audit video on /d1-fix.
   "frame-src https://www.youtube-nocookie.com",
   `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
+  // PostHog session replay compresses recordings in a blob: web worker.
+  "worker-src 'self' blob:",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -25,6 +27,22 @@ const csp = [
 const nextConfig: NextConfig = {
   turbopack: {
     root: path.join(__dirname),
+  },
+  // PostHog reverse proxy (see config/analytics.ts). Its API paths use
+  // trailing slashes, which Next would otherwise redirect away.
+  skipTrailingSlashRedirect: true,
+  async rewrites() {
+    return [
+      {
+        source: "/ingest/static/:path*",
+        destination: "https://us-assets.i.posthog.com/static/:path*",
+      },
+      {
+        source: "/ingest/array/:path*",
+        destination: "https://us-assets.i.posthog.com/array/:path*",
+      },
+      { source: "/ingest/:path*", destination: "https://us.i.posthog.com/:path*" },
+    ];
   },
   async headers() {
     return [

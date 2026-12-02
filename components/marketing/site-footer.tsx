@@ -1,3 +1,4 @@
+import { CookieSettingsLink } from "@/components/analytics/cookie-settings-link";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -77,6 +78,7 @@ export function SiteFooter() {
               contact@regalsystemstech.com
             </a>
             <span>regalsystemstech.com</span>
+            <CookieSettingsLink className="hover:text-[#dcb56c]" />
           </span>
         </div>
       </div>

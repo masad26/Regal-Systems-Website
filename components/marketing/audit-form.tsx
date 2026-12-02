@@ -1,11 +1,16 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
+import posthog from "posthog-js";
 import {
   submitAuditRequest,
   type AuditRequestState,
 } from "@/app/(marketing)/d1-audit/actions";
 import { BUYING_INSTALLS_OPTIONS } from "@/content/d1-audit";
+import {
+  LEAD_CONTEXT_FIELDS,
+  fillLeadContext,
+} from "@/lib/analytics/lead-context";
 
 const initialState: AuditRequestState = { status: "idle" };
 
@@ -21,6 +26,21 @@ export function AuditForm() {
     submitAuditRequest,
     initialState,
   );
+  const started = useRef(false);
+
+  // Funnel end: fires only once the server accepted the request.
+  useEffect(() => {
+    if (state.status === "success" && state.email && posthog.__loaded) {
+      posthog.identify(state.email, { name: state.name, studio: state.studio });
+      posthog.capture("audit_request_submitted", {
+        buying_installs: state.buyingInstalls,
+        gave_retention: state.gaveRetention,
+      });
+    }
+    if (state.status === "error" && posthog.__loaded) {
+      posthog.capture("audit_form_error", { error: state.error });
+    }
+  }, [state]);
 
   if (state.status === "success") {
     return (
@@ -41,7 +61,17 @@ export function AuditForm() {
       action={formAction}
       className="flex flex-col gap-5"
       data-event="audit_form_submit"
+      onFocus={() => {
+        // Funnel middle: first time the visitor clicks into any field.
+        if (started.current) return;
+        started.current = true;
+        if (posthog.__loaded) posthog.capture("audit_form_started");
+      }}
+      onSubmitCapture={(e) => fillLeadContext(e.currentTarget)}
     >
+      {LEAD_CONTEXT_FIELDS.map((name) => (
+        <input key={name} type="hidden" name={name} defaultValue="" />
+      ))}
       <input
         type="text"
         name="company_website"

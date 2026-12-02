@@ -31,6 +31,7 @@ Note: the tagline in the actual logo artwork (`brand-assets/logo/320b-01.png` et
 | Media storage | Vercel Blob (or S3-compatible) |
 | Hosting | Vercel |
 | Testing | Playwright, scoped to conversion-critical flows — not yet added as a committed suite (see status below) |
+| Analytics | PostHog (US Cloud, project 783946), initialized in `instrumentation-client.ts`, settings in `config/analytics.ts`. Traffic goes through a `/ingest` reverse proxy (rewrites in `next.config.ts`) so the CSP stays `connect-src 'self'` and ad blockers don't drop events. Off in `npm run dev` unless `NEXT_PUBLIC_POSTHOG_DEV=1`. Localhost is excluded by the project's test-account filter. **Consent:** `proxy.ts` sets an `rs_cr` cookie from Vercel's `x-vercel-ip-country` header; EU/EEA/UK/CH visitors start opted out and see `components/analytics/cookie-consent.tsx` (Accept/Decline, equal weight) before anything is sent or stored. Everyone can change their choice via the "Cookie settings" link in both footers. Logic in `lib/analytics/consent.ts`; `?consent_test=1` forces the banner for testing |
 | Email delivery | Resend, called from Next.js server actions in `lib/email/resend.ts` — sends estimator/contact lead details to `contact@regalsystemstech.com` |
 
 Chosen over WordPress because the SEO strategy (see below) needs precise per-page-type schema markup and Core Web Vitals control that's friction-heavy to enforce through a plugin-driven CMS. Sanity is the fair alternative to Payload if a hosted editor UX matters more than self-hosting. Full rationale lives in the discovery-phase **Build Plan** artifact (linked below).
@@ -96,7 +97,13 @@ content/
                    # in a real local-API fetch later is mechanical
   services.ts      # estimator's service-line list — value/label/lane/billing type (hourly/tiered/flat/custom/free)/priceNote; real pricing supplied by the user
   pricing.ts       # full /pricing page data — tiers, flat/hourly rates, FAQ copy for the FAQPage schema
+proxy.ts                   # Next 16 "proxy" (formerly middleware): sets the rs_cr consent-region cookie
+instrumentation-client.ts  # PostHog init (opted out by default where consent is required) + global [data-event] click tracking + first-touch attribution (localStorage rs_first_touch)
+config/
+  analytics.ts     # PostHog public token, enable flag
 lib/
+  analytics/       # lead-context.ts (client: hidden form fields with first-touch source + session replay URL),
+                   # lead-context-lines.ts (server: turns them into "Source / Landing / Referrer / Replay" lines in the lead email)
   seo/             # constants.ts (SITE_URL/SITE_NAME, regalsystemstech.com), json-ld.tsx (<script> renderer),
                    # organization.ts, breadcrumb.ts, service.ts, article.ts, web-application.ts, faq.ts — schema builders per seo.md's table
   email/
@@ -107,6 +114,8 @@ public/brand/      # logo-navy.png, logo-white.png, mark-navy.png — copied fro
 Not yet built: the `(payload)` route group, Payload itself (no `collections/`, no `/admin`), and the `/blog`, `/blog/[slug]`, and `/about` routes. `/game-development-outsourcing`'s stats (since 2018, 40+ Upwork projects, 3,000+ hours, $300K+ revenue, Top Rated Upwork status, 2 Play Store accounts managed), Unity-first engine positioning, and its 4 linked case studies are real business facts/content supplied directly by the user, not placeholders. All 4 case studies are currently `lane: "game"` — the startup lane still has none, so its case-study proof stays placeholder until real data arrives.
 
 Pricing is real, not placeholder: $30/hour for Co-Development & Production Support, QA, and Dedicated Product Team; tiered fixed-fee for Full-Cycle Game Development ($5k/$10k/$20k) and MVP Development ($8k/$15k/$30k+); a flat $1,000 for Porting (conditional on a bug-free, performance-ready build, otherwise QA's hourly rate applies first); free for the Product Scope Sprint (24-hour turnaround report, no charge); custom-quoted for Art/Animation/VFX and AI Feature Integration. See `content/pricing.ts` and `content/services.ts`.
+
+Analytics on `/d1-audit` (live since December 2026): any element with `data-event="..."` becomes a PostHog event of that name. The page also sends `audit_section_viewed` (per section, via `components/analytics/section-view-tracker.tsx`), `audit_calculator_used`, `audit_form_started`, `audit_form_error`, and `audit_request_submitted` (after server success, plus `identify` by email). Audit lead emails include the visitor's first-touch source and a session replay link. Session replay (inputs masked) and heatmaps are on. The PostHog dashboard "D1 Audit landing page" holds the visit-to-request funnel, interest signals, and section-reach insights. Other pages get pageviews and `data-event` clicks only; the estimator/contact forms don't send lead context yet.
 
 Email delivery (estimator + contact forms) is wired to Resend. The verified sending domain is the `contact.regalsystemstech.com` **subdomain**, not the root domain, so `RESEND_FROM_EMAIL` must be an `@contact.regalsystemstech.com` address, not `@regalsystemstech.com` — Resend rejects sends otherwise. Credentials live in `.env.local` (gitignored via the repo's `.env*` rule); `.env.example` documents the three vars (`RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `CONTACT_EMAIL_TO`) without real values. Adding Payload is the next major step — see the Tech Stack row above for the SQLite-for-now decision.
 

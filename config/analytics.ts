@@ -1,0 +1,41 @@
+// PostHog product analytics (session replay, funnels, custom events).
+//
+// The project token is PostHog's public, write-only key: it can only send
+// events, never read them, and is meant to ship in browser code. Project 783946
+// on PostHog US Cloud (https://us.posthog.com/project/783946).
+//
+// Events are sent to /ingest on our own domain and proxied to PostHog by the
+// rewrites in next.config.ts, so the CSP stays `connect-src 'self'` and ad
+// blockers don't drop them.
+export const POSTHOG_KEY = "phc_Bd9EWE2Aa2iBzJwnzFmsjEZMz2YugGDbrEZbhHrLCiRe";
+export const POSTHOG_UI_HOST = "https://us.posthog.com";
+
+// Off in `npm run dev` so local testing doesn't pollute the data. Set
+// NEXT_PUBLIC_POSTHOG_DEV=1 to turn it on locally (e.g. to check an event).
+export const analyticsEnabled =
+  process.env.NODE_ENV === "production" ||
+  process.env.NEXT_PUBLIC_POSTHOG_DEV === "1";
+
+// First-touch attribution, saved once per browser so a lead who comes back
+// days later is still credited to the link that first brought them in.
+export const ATTRIBUTION_KEY = "rs_first_touch";
+
+export type FirstTouch = { landing: string; referrer: string; at: string };
+
+// Consent. Visitors from these countries (EU, EEA, UK, Switzerland) need to
+// opt in before analytics cookies or recordings, so PostHog starts opted out
+// for them and a consent banner asks. Everyone else is tracked by default and
+// can still opt out from "Cookie settings" in the footer.
+// proxy.ts sets REGION_COOKIE ("1" = consent required) from Vercel's
+// x-vercel-ip-country header. Add ?consent_test=1 to any URL to see the banner
+// from anywhere (lasts for that browser tab).
+export const REGION_COOKIE = "rs_cr";
+export const CONSENT_KEY = "rs_consent"; // "granted" | "denied"
+export const CONSENT_COUNTRIES = new Set([
+  // EU
+  "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU",
+  "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES",
+  "SE",
+  // EEA, UK, Switzerland
+  "IS", "LI", "NO", "GB", "CH",
+]);

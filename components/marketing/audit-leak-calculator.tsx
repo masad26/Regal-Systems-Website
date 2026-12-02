@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useState, type ReactNode } from "react";
+import { useId, useRef, useState, type ReactNode } from "react";
+import posthog from "posthog-js";
 
 // Defaults reproduce the worked example the page used to show as static copy:
 // 100,000 installs at $0.50, 5 points below target = ~5,000 players, ~$2,500/month.
@@ -34,6 +35,8 @@ const inputClass =
 export function AuditLeakCalculator({ auditPrice }: { auditPrice: number }) {
   const uid = useId();
   const [values, setValues] = useState(DEFAULTS);
+  // Analytics: one event the first time a visitor changes any number.
+  const used = useRef(false);
 
   const parsed = {
     installs: parse("installs", values.installs),
@@ -121,7 +124,13 @@ export function AuditLeakCalculator({ auditPrice }: { auditPrice: number }) {
             max={RULES[name].max}
             step={props.step}
             value={values[name]}
-            onChange={(e) => setValues((v) => ({ ...v, [name]: e.target.value }))}
+            onChange={(e) => {
+              if (!used.current) {
+                used.current = true;
+                if (posthog.__loaded) posthog.capture("audit_calculator_used", { field: name });
+              }
+              setValues((v) => ({ ...v, [name]: e.target.value }));
+            }}
             aria-invalid={invalid}
             aria-describedby={`${id}-hint`}
             className={`${inputClass} ${props.prefix ? "pl-7" : ""} ${props.suffix ? "pr-8" : ""}`}

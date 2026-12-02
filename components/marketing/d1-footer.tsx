@@ -1,3 +1,4 @@
+import { CookieSettingsLink } from "@/components/analytics/cookie-settings-link";
 import Image from "next/image";
 import { d1Offer } from "@/config/d1-offer";
 
@@ -24,6 +25,8 @@ export function D1Footer() {
               {d1Offer.contactEmail}
             </a>
             <span className="mx-2">·</span>© {new Date().getFullYear()} Regal Systems
+            <span className="mx-2">·</span>
+            <CookieSettingsLink className="hover:text-[#dcb56c]" />
           </p>
         </div>
       </div>
