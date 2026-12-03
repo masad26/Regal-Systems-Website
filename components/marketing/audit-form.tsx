@@ -11,6 +11,7 @@ import {
   LEAD_CONTEXT_FIELDS,
   fillLeadContext,
 } from "@/lib/analytics/lead-context";
+import { reportAuditRequest } from "@/lib/analytics/google-ads";
 
 const initialState: AuditRequestState = { status: "idle" };
 
@@ -30,6 +31,7 @@ export function AuditForm() {
 
   // Funnel end: fires only once the server accepted the request.
   useEffect(() => {
+    if (state.status === "success" && state.email) reportAuditRequest();
     if (state.status === "success" && state.email && posthog.__loaded) {
       posthog.identify(state.email, { name: state.name, studio: state.studio });
       posthog.capture("audit_request_submitted", {
@@ -92,7 +94,7 @@ export function AuditForm() {
             type="text"
             autoComplete="name"
             required
-            className={inputClass}
+            className={`${inputClass} scroll-mt-36`}
           />
         </div>
         <div>

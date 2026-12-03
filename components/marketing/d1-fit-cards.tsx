@@ -39,13 +39,13 @@ function FitList({
   );
 }
 
-export function D1FitCards() {
+export function D1FitCards({ goodFit = fitFor }: { goodFit?: string[] }) {
   return (
     <section aria-labelledby="who-for" className="py-16 sm:py-24">
       <div className="mx-auto max-w-5xl px-4 sm:px-7">
         <D1SectionHeading id="who-for" title="Who this is for, and who it isn't" />
         <div className="grid gap-5 md:grid-cols-2">
-          <FitList title="This is for you if:" items={fitFor} positive />
+          <FitList title="This is for you if:" items={goodFit} positive />
           <FitList title="This is not for you if:" items={fitNotFor} positive={false} />
         </div>
         <p className="mx-auto mt-10 max-w-2xl text-center leading-relaxed text-text-muted text-pretty">

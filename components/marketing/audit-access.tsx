@@ -8,8 +8,8 @@ export function AuditAccess() {
         <D1SectionHeading
           id="access"
           eyebrow="How it works"
-          title="One week, and your code stays yours"
-          intro="The audit needs very little from you, and nothing that touches your code or your live game."
+          title="Start with just your store link"
+          intro="That covers 5 of the 8 checks. Read-only analytics and a test build cover the other 3."
         />
 
         <div className="grid gap-5 md:grid-cols-2">

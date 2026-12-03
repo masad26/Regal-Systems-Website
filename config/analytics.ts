@@ -16,6 +16,15 @@ export const analyticsEnabled =
   process.env.NODE_ENV === "production" ||
   process.env.NEXT_PUBLIC_POSTHOG_DEV === "1";
 
+// Google Ads conversion tracking for /d1-audit. Both values are public and come
+// from the "Submit lead form" conversion action in Google Ads: its event snippet
+// has send_to: 'AW-XXXXXXXXXX/label'. While either is empty, no Google code
+// loads and the CSP in next.config.ts stays closed to Google.
+export const GOOGLE_ADS = { id: "AW-816530279", auditRequestLabel: "P8I3CLK1p8QdEOeGrYUD" };
+export const googleAdsConfigured = Boolean(
+  GOOGLE_ADS.id && GOOGLE_ADS.auditRequestLabel,
+);
+
 // First-touch attribution, saved once per browser so a lead who comes back
 // days later is still credited to the link that first brought them in.
 export const ATTRIBUTION_KEY = "rs_first_touch";

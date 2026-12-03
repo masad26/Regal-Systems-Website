@@ -7,7 +7,7 @@ import { CookieSettingsLink } from "@/components/analytics/cookie-settings-link"
 // Keep this page in step with what the site actually does: the forms
 // (lib/email/resend.ts), analytics and consent (config/analytics.ts,
 // lib/analytics/), and hosting. Update LAST_UPDATED when it changes.
-const LAST_UPDATED = "2 December 2026";
+const LAST_UPDATED = "3 December 2026";
 const CONTACT_EMAIL = "contact@regalsystemstech.com";
 
 export function generateMetadata(): Metadata {
@@ -40,7 +40,7 @@ const storage = [
   {
     name: "rs_consent",
     type: "Browser storage",
-    purpose: "Remembers whether you accepted or declined analytics.",
+    purpose: "Remembers whether you accepted or declined analytics and ad measurement.",
     kept: "Until you clear it or change your choice",
     needsConsent: "No (records your choice)",
   },
@@ -58,6 +58,14 @@ const storage = [
     purpose:
       "The first page you landed on, the site that sent you, and the date, so an enquiry can tell us how you found us.",
     kept: "Until you clear it",
+    needsConsent: "Yes, where the law requires it",
+  },
+  {
+    name: "_gcl_*",
+    type: "Cookie and browser storage",
+    purpose:
+      "Google Ads: remembers that you arrived from one of our ads, so we can tell which ads lead to audit requests. Set only on our audit page.",
+    kept: "Up to 90 days",
     needsConsent: "Yes, where the law requires it",
   },
 ];
@@ -119,7 +127,7 @@ export default function PrivacyPage() {
             </p>
           </Section>
 
-          <Section title="Analytics and session recordings">
+          <Section title="Analytics, session recordings and ad measurement">
             <p>
               We use PostHog to understand how visitors use the site, so we can
               improve it. It records the pages you view, the buttons and links
@@ -133,6 +141,14 @@ export default function PrivacyPage() {
               If you submit an enquiry, we link that visit to the email address
               you gave us, so we can see what you looked at before getting in
               touch.
+            </p>
+            <p>
+              Our audit page also uses Google Ads conversion tracking. If you
+              arrive from one of our ads and send an audit request, Google is
+              told that the request happened, along with the ad click, your IP
+              address and your browser details. We don&rsquo;t send Google
+              anything you type into the form, and we don&rsquo;t use it to
+              show you ads later.
             </p>
             <p>
               <strong className="text-text">
@@ -193,10 +209,18 @@ export default function PrivacyPage() {
                 <strong className="text-text">PostHog</strong> stores analytics
                 and session recordings, on servers in the United States.
               </li>
+              <li>
+                <strong className="text-text">Google Ads</strong> measures which
+                of our ads lead to audit requests.
+              </li>
+              <li>
+                <strong className="text-text">Calendly</strong> handles call
+                bookings. It receives the details you enter when you book.
+              </li>
             </ul>
             <p>
-              Each of these processes data on our behalf under its own privacy
-              and security terms. Some of them store data outside your country,
+              Each of these handles data under its own privacy and security
+              terms. Some of them store data outside your country,
               including in the United States.
             </p>
           </Section>
@@ -204,7 +228,8 @@ export default function PrivacyPage() {
           <Section title="Why we’re allowed to use it">
             <p>
               For enquiries, we use your details because you asked us to reply
-              or to take steps toward working together. For analytics, we rely
+              or to take steps toward working together. For analytics and ad
+              measurement, we rely
               on your consent where the law requires it, and otherwise on our
               legitimate interest in understanding and improving our own site.
             </p>
@@ -227,7 +252,7 @@ export default function PrivacyPage() {
                 {CONTACT_EMAIL}
               </a>{" "}
               and we&rsquo;ll respond within 30 days. You can withdraw consent to
-              analytics at any time using the &ldquo;Cookie settings&rdquo; link
+              analytics and ad measurement at any time using the &ldquo;Cookie settings&rdquo; link
               at the bottom of every page, or by clearing this site&rsquo;s
               cookies in your browser. If you&rsquo;re in the EU, EEA, UK or
               Switzerland, you can also complain to your local data protection
