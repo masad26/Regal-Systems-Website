@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AuditHeader } from "@/components/marketing/audit-header";
 import { AuditHero } from "@/components/marketing/audit-hero";
 import { AuditProofStrip } from "@/components/marketing/audit-proof-strip";
+import { AuditCaseStudy } from "@/components/marketing/audit-case-study";
 import { D1FitCards } from "@/components/marketing/d1-fit-cards";
 import { AuditCost } from "@/components/marketing/audit-cost";
 import { AuditChecks } from "@/components/marketing/audit-checks";
@@ -58,6 +59,7 @@ export default function D1AuditPage() {
       <main id="main-content">
         <AuditHero />
         <AuditProofStrip />
+        <AuditCaseStudy />
         <D1FitCards goodFit={auditFitFor} />
         <AuditCost />
         <AuditChecks />

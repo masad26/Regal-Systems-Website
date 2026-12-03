@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo/constants";
 import { caseStudies } from "@/content/case-studies";
+import { SCARY_NEIGHBOR_HREF } from "@/content/scary-neighbor";
 
 const staticRoutes = [
   "",
   "/game-development-outsourcing",
   "/startup-app-development",
   "/case-studies",
+  SCARY_NEIGHBOR_HREF,
   "/pricing",
   "/estimator",
   "/contact",
