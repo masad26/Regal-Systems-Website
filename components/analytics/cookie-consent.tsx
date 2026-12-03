@@ -40,9 +40,9 @@ export function CookieConsent() {
       className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-md border border-border bg-surface p-5 text-text shadow-lg sm:inset-x-6 sm:bottom-6"
     >
       <p className="mb-4 text-sm leading-relaxed text-pretty">
-        We&rsquo;d like to use analytics cookies to see how visitors use this
-        site, including recordings of page activity with anything you type
-        hidden. Nothing is collected unless you accept, and the site works the
+        We&rsquo;d like to use cookies to see how visitors use this site,
+        including recordings of page activity with anything you type hidden,
+        and to measure whether our Google ads work. Nothing is collected unless you accept, and the site works the
         same either way.{" "}
         <Link
           href="/privacy"

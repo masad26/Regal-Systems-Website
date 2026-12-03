@@ -1,7 +1,13 @@
 import type { NextConfig } from "next";
 import path from "path";
+import { googleAdsConfigured } from "./config/analytics";
 
 const isDev = process.env.NODE_ENV !== "production";
+
+// Hosts the Google Ads conversion tag needs (config/analytics.ts).
+const googleAds = googleAdsConfigured
+  ? " https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com https://google.com"
+  : "";
 
 // 'unsafe-inline' on script/style is required: JSON-LD is rendered as an
 // inline <script> (lib/seo/json-ld.tsx) and a few hero/CTA sections use
@@ -9,14 +15,14 @@ const isDev = process.env.NODE_ENV !== "production";
 // 'unsafe-eval' and ws(s): for Turbopack's HMR client.
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${googleAds}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data:",
+  `img-src 'self' data:${googleAds}`,
   "font-src 'self' data:",
   // YouTube embeds (click-to-load, privacy-enhanced domain only), e.g. the
   // sample audit video on /d1-fix.
-  "frame-src https://www.youtube-nocookie.com",
-  `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
+  `frame-src https://www.youtube-nocookie.com${googleAdsConfigured ? " https://www.googletagmanager.com" : ""}`,
+  `connect-src 'self'${isDev ? " ws: wss:" : ""}${googleAds}`,
   // PostHog session replay compresses recordings in a blob: web worker.
   "worker-src 'self' blob:",
   "frame-ancestors 'none'",
