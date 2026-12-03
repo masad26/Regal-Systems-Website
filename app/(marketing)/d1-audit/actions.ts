@@ -1,7 +1,7 @@
 "use server";
 
 import { sendLeadEmail } from "@/lib/email/resend";
-import { auditOffer, capacityFull } from "@/config/d1-audit";
+import { auditOffer } from "@/config/d1-audit";
 import { BUYING_INSTALLS_OPTIONS } from "@/content/d1-audit";
 import { leadContextLines } from "@/lib/analytics/lead-context-lines";
 
@@ -70,7 +70,7 @@ export async function submitAuditRequest(
   try {
     await sendLeadEmail({
       to: auditOffer.contactEmail,
-      subject: `${capacityFull() ? "D1 Audit (next month)" : "D1 Audit request"}: ${studio} (${name})`,
+      subject: `D1 Audit request: ${studio} (${name})`,
       replyTo: email,
       lines: [
         { label: "Name", value: name },

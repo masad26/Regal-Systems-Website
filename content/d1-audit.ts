@@ -1,14 +1,21 @@
-// Static copy for the /d1-audit landing page. Price and capacity live in
+// Copy for the /d1-audit landing page. Price, founding offer and links live in
 // config/d1-audit.ts, not here.
 //
-// Deliberately audit-only: no fix sprint, no upsell, no "next step" pricing.
-// The fix is pitched personally after a studio is happy with its audit.
+// The fix gets one short "After the audit" section and nothing more: it is
+// sold on the findings call, not on this page.
+import { auditOffer, usd } from "@/config/d1-audit";
 
 export const proofStats = [
   { value: "2018", label: "Building Unity games since" },
   { value: "3,000+", label: "Hours delivered on Upwork" },
   { value: "Top Rated", label: "Upwork agency status" },
   { value: "9+ years", label: "Unity experience of the developer leading your audit" },
+];
+
+export const auditFitFor = [
+  "You have a live hybrid-casual or puzzle game",
+  "You're buying installs, or plan to start",
+  "Your D1 (new players who come back the next day) is below 35% in your main markets",
 ];
 
 export const protects = [
@@ -76,48 +83,68 @@ export const checks: { title: string; detail: string; source: CheckSource }[] = 
 ];
 
 export const deliverables = [
-  "All 8 checks, each backed by a video, chart or benchmark",
+  "All 8 checks, each backed by evidence",
   "Benchmarks against the top 5 games in your subgenre",
-  "A ranked fix list: what to fix first, and the expected impact of each fix",
-  "A findings call to walk your team through the results",
-  "The report is yours to keep, whoever builds the fixes",
+  "Issues ranked by priority, with the expected impact of fixing each one",
+  "A findings call with your team",
+  "A report you own, whoever builds the fixes",
 ];
 
 export const access = [
   {
     lead: "NDA first.",
-    text: "We sign your NDA (or ours) before you share anything.",
+    text: "We sign it before you share any private data.",
   },
   {
     lead: "No code access.",
-    text: "The audit never touches your Git repository or your live game.",
+    text: "We never ask for your source code.",
   },
   {
     lead: "Read-only analytics.",
-    text: "View access to your analytics dashboard, nothing that can change data or settings.",
+    text: "We can view your data, but we can't change it.",
   },
   {
     lead: "A test build.",
-    text: "A TestFlight or Android build for device testing.",
+    text: "TestFlight or Android, for tests on real phones.",
   },
   {
     lead: "About 2 hours of your time.",
-    text: "About 1 hour to share access, a 45-minute kickoff and the findings call.",
+    text: "One kickoff call and one findings call. Your team keeps shipping.",
   },
 ];
 
 export const auditWeek = [
+  { when: "Day 1", what: "Kickoff call, 45 minutes." },
+  { when: "Days 2 to 5", what: "Device tests, data review and competitor benchmarks." },
+  { when: "Day 7", what: "Report delivered, then the findings call." },
+];
+
+export const auditFaqs = [
   {
-    when: "Day 1",
-    what: "Kickoff call (45 minutes). You share a test build and read-only analytics.",
+    question: "Do you need our source code?",
+    answer:
+      "No. You can start with just your store link; the full audit uses read-only analytics and a test build.",
   },
   {
-    when: "Days 2 to 5",
-    what: "Device tests, data review and competitor benchmarks.",
+    question: "Will you sign an NDA?",
+    answer: "Yes, we send it before kickoff.",
   },
   {
-    when: "Day 7",
-    what: "Report delivered, followed by the findings call with your team.",
+    question: "Which engines do you cover?",
+    answer: "Any engine for the audit; fixes are done in Unity.",
+  },
+  {
+    question: "Can we buy only the report?",
+    answer: "Yes. It's yours to act on with your own team.",
+  },
+  {
+    question: "How does the refund work?",
+    answer: `If you're unhappy with the delivered audit, you get the full ${usd(auditOffer.price)} back, no questions asked.`,
+  },
+  {
+    question: "Our D1 is already above 35%. Is this for us?",
+    answer:
+      "Probably not; send us your D1 by platform and country and we'll tell you honestly.",
   },
 ];
 

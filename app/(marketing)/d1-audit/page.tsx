@@ -7,25 +7,27 @@ import { AuditCost } from "@/components/marketing/audit-cost";
 import { AuditChecks } from "@/components/marketing/audit-checks";
 import { AuditAccess } from "@/components/marketing/audit-access";
 import { AuditOffer } from "@/components/marketing/audit-offer";
+import { AuditGuarantee } from "@/components/marketing/audit-guarantee";
+import { AuditAfter } from "@/components/marketing/audit-after";
+import { AuditFaq } from "@/components/marketing/audit-faq";
+import { Button } from "@/components/ui/button";
 import { AuditForm } from "@/components/marketing/audit-form";
 import { D1Footer } from "@/components/marketing/d1-footer";
+import { GoogleAdsTag } from "@/components/analytics/google-ads-tag";
 import { SectionViewTracker } from "@/components/analytics/section-view-tracker";
 import { JsonLd } from "@/lib/seo/json-ld";
 import { organizationSchema } from "@/lib/seo/organization";
 import { serviceSchema } from "@/lib/seo/service";
 import { SITE_NAME } from "@/lib/seo/constants";
-import { auditOffer, capacityFull } from "@/config/d1-audit";
-
-// Re-render hourly so the monthly capacity line follows the calendar without
-// a deploy (see config/d1-audit.ts).
-export const revalidate = 3600;
+import { faqPageSchema } from "@/lib/seo/faq";
+import { auditFaqs, auditFitFor } from "@/content/d1-audit";
+import { auditOffer } from "@/config/d1-audit";
 
 const TITLE =
   "D1 Retention Audit | Why Players Leave Your Puzzle Game on Day One | Regal Systems";
 const DESCRIPTION =
   "We check your puzzle or hybrid-casual game against the 8 most common day-one leaks, benchmark it against the top 5 games in your subgenre, and give you a ranked fix list in one week. $500, money back if you're not happy.";
-// Reuses the puzzle page's social image until an audit-specific one exists.
-const OG_IMAGE = "/og/puzzle.png";
+const OG_IMAGE = "/og/d1-audit.png";
 
 export function generateMetadata(): Metadata {
   return {
@@ -38,7 +40,7 @@ export function generateMetadata(): Metadata {
       url: "/d1-audit",
       siteName: SITE_NAME,
       type: "website",
-      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "Regal Systems" }],
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "The D1 Retention Audit by Regal Systems" }],
     },
     twitter: {
       card: "summary_large_image",
@@ -50,19 +52,20 @@ export function generateMetadata(): Metadata {
 }
 
 export default function D1AuditPage() {
-  const full = capacityFull();
-
   return (
     <>
       <AuditHeader />
       <main id="main-content">
         <AuditHero />
         <AuditProofStrip />
-        <D1FitCards />
+        <D1FitCards goodFit={auditFitFor} />
         <AuditCost />
         <AuditChecks />
-        <AuditAccess />
         <AuditOffer />
+        <AuditAccess />
+        <AuditGuarantee />
+        <AuditAfter />
+        <AuditFaq />
 
         <section
           id="fit"
@@ -78,13 +81,13 @@ export default function D1AuditPage() {
                 Request your audit
               </h2>
               <p className="text-lg leading-relaxed text-text-muted text-pretty">
-                {full
-                  ? "This month's audits are booked. Send us your game and we'll reserve you a spot next month."
-                  : "Send us your game and your day-1 retention."}{" "}
-                We&rsquo;ll reply within one business day, tell you honestly
-                whether the audit fits, and if it does, send the NDA and next
-                steps.
+                Send us your game and we&rsquo;ll reply within one business
+                day. We&rsquo;ll tell you honestly whether the audit fits. If
+                it does, we&rsquo;ll send the NDA and next steps.
               </p>
+              <Button href="#audit-name" arrow event="audit_form_cta" className="mt-7 justify-center">
+                Request your audit
+              </Button>
             </div>
 
             <div className="rounded-md border border-border bg-surface-sunken p-5 shadow-sm sm:p-8">
@@ -92,6 +95,21 @@ export default function D1AuditPage() {
             </div>
 
             <div className="mt-8 flex flex-col items-center gap-4 text-center">
+              {auditOffer.bookingUrl && (
+                <p className="text-text-muted">
+                  Prefer to talk?{" "}
+                  <a
+                    href={auditOffer.bookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-event="audit_booking_click"
+                    className="font-semibold text-brand underline underline-offset-4 dark:text-gold"
+                  >
+                    Book 30 minutes
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </p>
+              )}
               <p className="text-text-muted">
                 Prefer email?{" "}
                 <a
@@ -101,22 +119,12 @@ export default function D1AuditPage() {
                   {auditOffer.contactEmail}
                 </a>
               </p>
-              {auditOffer.bookingUrl && (
-                <a
-                  href={auditOffer.bookingUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-event="audit_booking_click"
-                  className="inline-flex items-center gap-2 rounded-[3px] border border-border px-5 py-2.5 text-sm font-semibold transition-colors hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-                >
-                  Book a 20-minute call
-                </a>
-              )}
             </div>
           </div>
         </section>
       </main>
       <D1Footer />
+      <GoogleAdsTag />
       <SectionViewTracker event="audit_section_viewed" />
       <JsonLd
         data={[
@@ -126,6 +134,7 @@ export default function D1AuditPage() {
             serviceType: "Day-one retention audit for mobile puzzle and hybrid-casual games",
             description: DESCRIPTION,
           }),
+          faqPageSchema(auditFaqs),
         ]}
       />
     </>

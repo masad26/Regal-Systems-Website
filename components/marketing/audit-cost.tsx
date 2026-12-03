@@ -15,7 +15,7 @@ export function AuditCost() {
           </p>
           <h2
             id="cost"
-            className="mb-5 text-3xl font-bold tracking-tight text-balance sm:text-4xl"
+            className="mb-5 scroll-mt-28 text-3xl font-bold tracking-tight text-balance sm:text-4xl"
           >
             A weak day one quietly eats your ad budget
           </h2>

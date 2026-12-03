@@ -81,9 +81,9 @@ app/
                                           # Linked from the consent banner and all three footers (site, d1, puzzle).
     d1-audit/
       page.tsx, actions.ts                # $500 standalone D1 Retention Audit landing page (not in nav). Offer settings in config/d1-audit.ts
-                                          # (price, hand-updated monthly cap, revalidates hourly), copy in content/d1-audit.ts, sections in
-                                          # components/marketing/audit-*. Deliberately audit-only: the fix sprint is pitched personally
-                                          # after the audit, never shown on this page. /d1-fix (the $1,500 bundle) is left untouched alongside it.
+                                          # (founding price, Calendly link, 30-day fix credit), copy in content/d1-audit.ts, sections in
+                                          # components/marketing/audit-*. The fix gets one short "After the audit" section (price credited
+                                          # within 30 days of the report); it is sold on the findings call, not on this page. /d1-fix (the $1,500 bundle) is left untouched alongside it.
 components/
   marketing/       # site-header, hero (+ hero-eyebrow client component), pillars-strip,
                    # lanes-section, pricing-preview, cta-band, site-footer, case-study-card
@@ -120,6 +120,8 @@ Not yet built: the `(payload)` route group, Payload itself (no `collections/`, n
 Pricing is real, not placeholder: $30/hour for Co-Development & Production Support, QA, and Dedicated Product Team; tiered fixed-fee for Full-Cycle Game Development ($5k/$10k/$20k) and MVP Development ($8k/$15k/$30k+); a flat $1,000 for Porting (conditional on a bug-free, performance-ready build, otherwise QA's hourly rate applies first); free for the Product Scope Sprint (24-hour turnaround report, no charge); custom-quoted for Art/Animation/VFX and AI Feature Integration. See `content/pricing.ts` and `content/services.ts`.
 
 Analytics on `/d1-audit` (live since December 2026): any element with `data-event="..."` becomes a PostHog event of that name. The page also sends `audit_section_viewed` (per section, via `components/analytics/section-view-tracker.tsx`), `audit_calculator_used`, `audit_form_started`, `audit_form_error`, and `audit_request_submitted` (after server success, plus `identify` by email). Audit lead emails include the visitor's first-touch source and a session replay link. Session replay (inputs masked) and heatmaps are on. The PostHog dashboard "D1 Audit landing page" holds the visit-to-request funnel, interest signals, and section-reach insights. Other pages get pageviews and `data-event` clicks only; the estimator/contact forms don't send lead context yet.
+
+Google Ads conversion tracking on `/d1-audit`: `components/analytics/google-ads-tag.tsx` loads Google's tag (only where consent allows), and `audit-form.tsx` reports a conversion after a successful request. The conversion ID and label are in `GOOGLE_ADS` in `config/analytics.ts`; emptying either turns the tag off and closes the CSP to Google's hosts. No remarketing.
 
 Email delivery (estimator + contact forms) is wired to Resend. The verified sending domain is the `contact.regalsystemstech.com` **subdomain**, not the root domain, so `RESEND_FROM_EMAIL` must be an `@contact.regalsystemstech.com` address, not `@regalsystemstech.com` — Resend rejects sends otherwise. Credentials live in `.env.local` (gitignored via the repo's `.env*` rule); `.env.example` documents the three vars (`RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `CONTACT_EMAIL_TO`) without real values. Adding Payload is the next major step — see the Tech Stack row above for the SQLite-for-now decision.
 
