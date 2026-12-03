@@ -68,6 +68,8 @@ app/
       page.tsx                            # startup lane page — own generateMetadata + Service/Organization JSON-LD; a named 4-step process section stands in for stats/case studies (no real startup case-study data yet)
     case-studies/
       page.tsx                            # index — lists all content/case-studies.ts entries as cards
+      scary-neighbor-10-stops-to-2/page.tsx # media-heavy audit case study with its own layout; copy in content/scary-neighbor.ts, media in
+                                          # public/case-studies/scary-neighbor/. Featured on the index and, as audit-case-study.tsx, on /d1-audit
       [slug]/page.tsx                     # detail page — generateStaticParams + dynamicParams=false (404s unknown slugs), Article JSON-LD
     pricing/
       page.tsx                            # real pricing by service line (tiered/hourly/flat/custom/free), from content/pricing.ts — Organization + FAQPage JSON-LD

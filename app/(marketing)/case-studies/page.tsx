@@ -3,6 +3,7 @@ import { SiteHeader } from "@/components/marketing/site-header";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { CaseStudyCard } from "@/components/marketing/case-study-card";
+import { ScaryNeighborCard } from "@/components/marketing/scary-neighbor-card";
 import { caseStudies } from "@/content/case-studies";
 
 export function generateMetadata(): Metadata {
@@ -28,14 +29,15 @@ export default function CaseStudiesPage() {
               Case studies carry a metric, not just a logo
             </h1>
             <p className="mx-auto max-w-xl text-lg leading-relaxed text-text-muted text-pretty">
-              Every project below is titled by its outcome: a real timeframe,
-              a real team size, a real client on record.
+              Every project below is titled by its outcome, with the details
+              to back it up.
             </p>
           </div>
         </section>
 
         <section className="py-24">
           <div className="mx-auto max-w-6xl px-7">
+            <ScaryNeighborCard />
             <div className="grid gap-5 md:grid-cols-2">
               {caseStudies.map((cs) => (
                 <CaseStudyCard key={cs.slug} cs={cs} />
