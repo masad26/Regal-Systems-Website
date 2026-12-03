@@ -29,10 +29,10 @@ export function SiteHeader() {
         <SiteNavLinks />
 
         <div className="flex items-center gap-4">
-          <Button href="/contact" variant="ghost" className="hidden sm:inline-flex">
+          <Button href="/contact" variant="ghost" className="max-sm:hidden md:max-lg:hidden">
             Book a call
           </Button>
-          <Button href="/estimator" arrow>
+          <Button href="/estimator" arrow className="max-sm:px-5">
             Get an estimate
           </Button>
         </div>

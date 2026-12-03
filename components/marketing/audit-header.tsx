@@ -25,7 +25,7 @@ export function AuditHeader() {
           />
         </Link>
 
-        <Button href="#fit" arrow event="audit_header_cta" className="px-4 sm:px-5">
+        <Button href="#fit" arrow event="audit_header_cta" className="max-sm:px-4">
           Request your audit
         </Button>
       </div>
