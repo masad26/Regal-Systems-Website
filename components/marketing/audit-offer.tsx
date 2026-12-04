@@ -11,12 +11,12 @@ export function AuditOffer() {
         <D1SectionHeading
           id="offer"
           eyebrow="What you get"
-          title="Your dashboard shows where players drop. The audit shows why."
+          title="Your dashboard shows where players drop. We show you why."
         />
 
         <div className="rounded-md border border-border bg-surface p-6 shadow-sm sm:p-8">
           <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3 border-b border-border pb-6">
-            <h3 className="text-xl font-bold tracking-tight">D1 Retention Audit</h3>
+            <h3 className="text-xl font-bold tracking-tight">D1 Retention Diagnosis</h3>
             <p className="font-mono text-4xl font-bold text-brand dark:text-gold">{price}</p>
           </div>
           <ul className="mb-7 flex flex-col gap-3.5">
@@ -33,7 +33,7 @@ export function AuditOffer() {
             ))}
           </ul>
           <p className="border-t border-border pt-5 leading-relaxed text-text-muted">
-            A developer with 9+ years in Unity leads the audit. It costs{" "}
+            A developer with 9+ years in Unity leads the work. It costs{" "}
             {foundingPriceLine() ?? price}.
           </p>
           {auditOffer.sampleReportUrl && (

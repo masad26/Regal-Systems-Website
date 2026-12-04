@@ -250,12 +250,12 @@ export default function ScaryNeighborPage() {
           <div className={wrap}>
             <h2 className={h2}>Find out where your players leave</h2>
             <p className="mb-8 max-w-2xl text-lg leading-relaxed opacity-85 text-pretty">
-              This work started with an audit. Yours is {usd(auditOffer.price)},
-              delivered in a week, and you get your money back if you&rsquo;re
-              not happy.
+              In 7 days, we&rsquo;ll show you why players quit your game on day
+              one and what to fix first. {usd(auditOffer.price)}, money back if
+              you&rsquo;re not happy.
             </p>
             <Button href="/d1-audit" arrow event="case_study_audit_cta">
-              See the D1 Retention Audit
+              Find out why players leave
             </Button>
           </div>
         </section>

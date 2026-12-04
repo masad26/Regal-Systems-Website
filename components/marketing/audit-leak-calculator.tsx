@@ -60,7 +60,7 @@ export function AuditLeakCalculator({ auditPrice }: { auditPrice: number }) {
         <p className="leading-relaxed">
           Your day one already meets your target, so there&rsquo;s no day-one
           leak to price here. If players leave later in the first week or
-          month, that needs a different fix than this audit.
+          month, that needs a different fix than this.
         </p>
       );
     } else {
@@ -71,10 +71,10 @@ export function AuditLeakCalculator({ auditPrice }: { auditPrice: number }) {
       const auditWeeks = auditPrice / weeklyLeak;
 
       let payback: string;
-      if (auditWeeks < 1 / 7) payback = "The audit costs less than one day of that leak.";
-      else if (auditWeeks < 1) payback = `The audit costs about ${Math.max(1, Math.round(auditWeeks * 7))} day${Math.round(auditWeeks * 7) === 1 ? "" : "s"} of that leak.`;
-      else if (auditWeeks <= 52) payback = `The audit costs about ${Math.round(auditWeeks)} week${Math.round(auditWeeks) === 1 ? "" : "s"} of that leak.`;
-      else payback = "At this scale, the audit costs more than a year of the leak. It may not be worth it for you yet.";
+      if (auditWeeks < 1 / 7) payback = "Finding it costs less than one day of that leak.";
+      else if (auditWeeks < 1) payback = `Finding it costs about ${Math.max(1, Math.round(auditWeeks * 7))} day${Math.round(auditWeeks * 7) === 1 ? "" : "s"} of that leak.`;
+      else if (auditWeeks <= 52) payback = `Finding it costs about ${Math.round(auditWeeks)} week${Math.round(auditWeeks) === 1 ? "" : "s"} of that leak.`;
+      else payback = "At this scale, finding it costs more than a year of the leak. It may not be worth it for you yet.";
 
       result = (
         <div aria-live="polite">

@@ -18,29 +18,30 @@ export function AuditHero() {
 
       <div className="relative mx-auto max-w-3xl px-4 text-center sm:px-7">
         <p className="mb-5 font-mono text-xs font-semibold tracking-[0.1em] text-gold-text uppercase text-balance">
-          The D1 Retention Audit
+          D1 Retention Diagnosis: a 7-day game audit
         </p>
 
-        <h1 className="mb-6 text-4xl leading-[1.08] font-bold tracking-tight text-balance sm:text-6xl">
-          UA not profitable? Find out in 7 days why players leave on day 1.
+        <h1 className="mb-6 text-4xl leading-[1.08] font-bold tracking-tight text-balance sm:text-5xl">
+          In 7 days, we&rsquo;ll show you why players quit your game on day one
+          and what to fix first.
         </h1>
 
         <p className="mx-auto mb-9 max-w-xl text-lg leading-relaxed text-text-muted text-pretty">
-          Low D1 makes{" "}
+          Stop paying for{" "}
           <a
             href="#cost"
             data-event="audit_hero_calculator_click"
             className="font-semibold text-brand underline underline-offset-4 dark:text-gold"
           >
-            every install cost more
+            installs that don&rsquo;t stay
           </a>
-          . This audit shows where the leak is. {usd(auditOffer.price)}, full
-          refund if you&rsquo;re unhappy.
+          . {usd(auditOffer.price)}. Not happy with the findings or our work?
+          Get your money back, no questions asked.
         </p>
 
         <div className="flex flex-col items-stretch justify-center gap-3.5 sm:flex-row sm:items-center">
           <Button href="#fit" arrow event="audit_hero_cta" className="justify-center">
-            Request your audit
+            Find out why players leave
           </Button>
           {auditOffer.sampleReportUrl && (
             <a

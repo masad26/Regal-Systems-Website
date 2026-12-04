@@ -34,7 +34,7 @@ export function AuditAccess() {
           </div>
 
           <div className="rounded-md border border-border border-t-4 border-t-gold bg-surface p-6 shadow-sm sm:p-8">
-            <h3 className="mb-5 text-lg font-bold tracking-tight">Your audit week</h3>
+            <h3 className="mb-5 text-lg font-bold tracking-tight">Your 7 days</h3>
             <ol className="relative flex flex-col gap-6 border-l-2 border-border pl-6">
               {auditWeek.map((step) => (
                 <li key={step.when} className="relative">
