@@ -26,6 +26,8 @@ import { auditOffer } from "@/config/d1-audit";
 
 const TITLE =
   "D1 Retention Audit | Why Players Leave Your Puzzle Game on Day One | Regal Systems";
+// Shown under the image when the link is shared. TITLE keeps "audit" for search.
+const SHARE_TITLE = "Why Players Quit Your Game on Day One, and What to Fix First";
 const DESCRIPTION =
   "In 7 days, we'll show you why players quit your puzzle or hybrid-casual game on day one and what to fix first. $500, money back if you're not happy.";
 const OG_IMAGE = "/og/d1-audit.png";
@@ -36,7 +38,7 @@ export function generateMetadata(): Metadata {
     description: DESCRIPTION,
     alternates: { canonical: "/d1-audit" },
     openGraph: {
-      title: TITLE,
+      title: SHARE_TITLE,
       description: DESCRIPTION,
       url: "/d1-audit",
       siteName: SITE_NAME,
@@ -45,7 +47,7 @@ export function generateMetadata(): Metadata {
     },
     twitter: {
       card: "summary_large_image",
-      title: TITLE,
+      title: SHARE_TITLE,
       description: DESCRIPTION,
       images: [OG_IMAGE],
     },
