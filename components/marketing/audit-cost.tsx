@@ -22,8 +22,8 @@ export function AuditCost() {
           <p className="mb-8 text-lg leading-relaxed opacity-85 text-pretty">
             Every player who leaves within 24 hours is an install you paid
             for and never earn back. Put in your own numbers to see what that
-            costs you. The audit tells you exactly where those players leave
-            and why.
+            costs you. Then we&rsquo;ll show you where those players leave and
+            why.
           </p>
 
           <ul className="flex flex-col gap-5">

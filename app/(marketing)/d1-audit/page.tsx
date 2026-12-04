@@ -27,7 +27,7 @@ import { auditOffer } from "@/config/d1-audit";
 const TITLE =
   "D1 Retention Audit | Why Players Leave Your Puzzle Game on Day One | Regal Systems";
 const DESCRIPTION =
-  "We check your puzzle or hybrid-casual game against the 8 most common day-one leaks, benchmark it against the top 5 games in your subgenre, and give you a ranked fix list in one week. $500, money back if you're not happy.";
+  "In 7 days, we'll show you why players quit your puzzle or hybrid-casual game on day one and what to fix first. $500, money back if you're not happy.";
 const OG_IMAGE = "/og/d1-audit.png";
 
 export function generateMetadata(): Metadata {
@@ -41,7 +41,7 @@ export function generateMetadata(): Metadata {
       url: "/d1-audit",
       siteName: SITE_NAME,
       type: "website",
-      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "The D1 Retention Audit by Regal Systems" }],
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "Find out why players quit your game on day one. The D1 Retention Diagnosis by Regal Systems." }],
     },
     twitter: {
       card: "summary_large_image",
@@ -80,15 +80,15 @@ export default function D1AuditPage() {
                 id="fit-heading"
                 className="mb-4 text-3xl font-bold tracking-tight text-balance sm:text-4xl"
               >
-                Request your audit
+                Find out why players leave your game
               </h2>
               <p className="text-lg leading-relaxed text-text-muted text-pretty">
                 Send us your game and we&rsquo;ll reply within one business
-                day. We&rsquo;ll tell you honestly whether the audit fits. If
-                it does, we&rsquo;ll send the NDA and next steps.
+                day. We&rsquo;ll tell you honestly whether we can help. If
+                we can, we&rsquo;ll send the NDA and next steps.
               </p>
               <Button href="#audit-name" arrow event="audit_form_cta" className="mt-7 justify-center">
-                Request your audit
+                Send us your game
               </Button>
             </div>
 
@@ -132,7 +132,7 @@ export default function D1AuditPage() {
         data={[
           organizationSchema(),
           serviceSchema({
-            name: "D1 Retention Audit",
+            name: "D1 Retention Diagnosis",
             serviceType: "Day-one retention audit for mobile puzzle and hybrid-casual games",
             description: DESCRIPTION,
           }),

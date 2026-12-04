@@ -1,7 +1,7 @@
 // Copy for the /d1-audit landing page. Price, founding offer and links live in
 // config/d1-audit.ts, not here.
 //
-// The fix gets one short "After the audit" section and nothing more: it is
+// The fix gets one short "After the report" section and nothing more: it is
 // sold on the findings call, not on this page.
 import { auditOffer, usd } from "@/config/d1-audit";
 
@@ -9,7 +9,7 @@ export const proofStats = [
   { value: "2018", label: "Building Unity games since" },
   { value: "3,000+", label: "Hours delivered on Upwork" },
   { value: "Top Rated", label: "Upwork agency status" },
-  { value: "9+ years", label: "Unity experience of the developer leading your audit" },
+  { value: "9+ years", label: "Unity experience of the developer leading the work" },
 ];
 
 export const auditFitFor = [
@@ -25,7 +25,7 @@ export const protects = [
   },
   {
     lead: "Stops wasted engineering.",
-    text: "Your team fixes the cause the evidence points to, not a guess. One month of developer time spent on the wrong fix costs far more than the audit.",
+    text: "Your team fixes the cause the evidence points to, not a guess. One month of developer time spent on the wrong fix costs far more than this.",
   },
   {
     lead: "Stops you scaling a leaky game.",
@@ -83,10 +83,10 @@ export const checks: { title: string; detail: string; source: CheckSource }[] = 
 ];
 
 export const deliverables = [
-  "All 8 checks, each backed by evidence",
-  "Benchmarks against the top 5 games in your subgenre",
-  "Issues ranked by priority, with the expected impact of fixing each one",
-  "A findings call with your team",
+  "Why players quit on day one, with evidence for each reason",
+  "What to fix first, with the expected impact of each fix",
+  "How your game compares with the top 5 in your subgenre",
+  "A call to walk your team through the findings",
   "A report you own, whoever builds the fixes",
 ];
 
@@ -123,7 +123,7 @@ export const auditFaqs = [
   {
     question: "Do you need our source code?",
     answer:
-      "No. You can start with just your store link; the full audit uses read-only analytics and a test build.",
+      "No. You can start with just your store link; the full check uses read-only analytics and a test build.",
   },
   {
     question: "Will you sign an NDA?",
@@ -131,7 +131,7 @@ export const auditFaqs = [
   },
   {
     question: "Which engines do you cover?",
-    answer: "Any engine for the audit; fixes are done in Unity.",
+    answer: "We can check a game built in any engine. If you want us to build the fixes, we do that in Unity.",
   },
   {
     question: "Can we buy only the report?",
@@ -139,7 +139,7 @@ export const auditFaqs = [
   },
   {
     question: "How does the refund work?",
-    answer: `If you're unhappy with the delivered audit, you get the full ${usd(auditOffer.price)} back, no questions asked.`,
+    answer: `If you're not happy with the findings or our work, you get the full ${usd(auditOffer.price)} back, no questions asked.`,
   },
   {
     question: "Our D1 is already above 35%. Is this for us?",

@@ -7,7 +7,7 @@ export function AuditAfter() {
       <div className="mx-auto max-w-3xl px-4 sm:px-7">
         <D1SectionHeading
           id="after-audit"
-          eyebrow="After the audit"
+          eyebrow="After the report"
           title="Want us to fix what we find?"
           intro={`Your ${usd(auditOffer.price)} is credited if you start within ${auditOffer.creditDays} days of getting the report. Prefer your own team? The report is yours to keep.`}
         />
