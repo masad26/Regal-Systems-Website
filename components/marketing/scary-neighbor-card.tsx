@@ -18,7 +18,7 @@ export function ScaryNeighborCard() {
       </div>
       <div className="flex flex-col p-7 sm:p-9">
         <span className="mb-4 inline-block w-fit rounded-full bg-brand px-2.5 py-1 font-mono text-[0.68rem] font-semibold tracking-[0.08em] text-brand-ink uppercase">
-          Game audit
+          Day one fix list
         </span>
         <h2 className="mb-4 text-2xl font-bold tracking-tight text-balance">{scaryNeighbor.title}</h2>
         <p className="mb-6 leading-relaxed text-text-muted text-pretty">{scaryNeighbor.description}</p>

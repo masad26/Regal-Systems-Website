@@ -82,7 +82,7 @@ app/
                                           # Must stay in step with what the site actually collects; bump LAST_UPDATED when it changes.
                                           # Linked from the consent banner and all three footers (site, d1, puzzle).
     d1-audit/
-      page.tsx, actions.ts                # $500 standalone audit landing page (not in nav). Visitor-facing name is "D1 Retention Diagnosis"; "audit" stays in the URL, page title and code. Offer settings in config/d1-audit.ts
+      page.tsx, actions.ts                # $500 standalone audit landing page (not in nav). Visitor-facing name is "Day One Fix List" (renamed 2026-12-07 from "D1 Retention Diagnosis"; avoid "audit" and "diagnosis" in visitor copy); "audit" stays only in the URL and code. Offer settings in config/d1-audit.ts
                                           # (founding price, Calendly link, 30-day fix credit), copy in content/d1-audit.ts, sections in
                                           # components/marketing/audit-*. The fix gets one short "After the report" section (price credited
                                           # within 30 days of the report); it is sold on the findings call, not on this page. /d1-fix (the $1,500 bundle) is left untouched alongside it.

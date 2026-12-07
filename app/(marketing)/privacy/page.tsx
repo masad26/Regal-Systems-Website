@@ -7,7 +7,7 @@ import { CookieSettingsLink } from "@/components/analytics/cookie-settings-link"
 // Keep this page in step with what the site actually does: the forms
 // (lib/email/resend.ts), analytics and consent (config/analytics.ts,
 // lib/analytics/), and hosting. Update LAST_UPDATED when it changes.
-const LAST_UPDATED = "3 December 2026";
+const LAST_UPDATED = "7 December 2026";
 const CONTACT_EMAIL = "contact@regalsystemstech.com";
 
 export function generateMetadata(): Metadata {
@@ -64,7 +64,7 @@ const storage = [
     name: "_gcl_*",
     type: "Cookie and browser storage",
     purpose:
-      "Google Ads: remembers that you arrived from one of our ads, so we can tell which ads lead to audit requests. Set only on our audit page.",
+      "Google Ads: remembers that you arrived from one of our ads, so we can tell which ads lead to Day One Fix List requests. Set only on our Day One Fix List page.",
     kept: "Up to 90 days",
     needsConsent: "Yes, where the law requires it",
   },
@@ -108,15 +108,15 @@ export default function PrivacyPage() {
 
           <Section title="What you send us through our forms">
             <p>
-              When you fill in one of our forms (contact, cost estimator, audit
-              or project requests, course applications), we receive what you
+              When you fill in one of our forms (contact, cost estimator, Day One
+              Fix List or project requests, course applications), we receive what you
               type: usually your name, email address, company or studio name,
               and details about your project. Some forms also ask for a link to
               your game, retention figures, your platform and country, or a
               phone number.
             </p>
             <p>
-              Audit request emails also include how you found us (the first
+              Day One Fix List request emails also include how you found us (the first
               page you landed on, the site that sent you, and when) and, if you
               allowed analytics, a link to the recording of your visit.
             </p>
@@ -143,8 +143,8 @@ export default function PrivacyPage() {
               touch.
             </p>
             <p>
-              Our audit page also uses Google Ads conversion tracking. If you
-              arrive from one of our ads and send an audit request, Google is
+              Our Day One Fix List page also uses Google Ads conversion tracking.
+              If you arrive from one of our ads and send a request, Google is
               told that the request happened, along with the ad click, your IP
               address and your browser details. We don&rsquo;t send Google
               anything you type into the form, and we don&rsquo;t use it to
@@ -211,7 +211,7 @@ export default function PrivacyPage() {
               </li>
               <li>
                 <strong className="text-text">Google Ads</strong> measures which
-                of our ads lead to audit requests.
+                of our ads lead to Day One Fix List requests.
               </li>
               <li>
                 <strong className="text-text">Calendly</strong> handles call
