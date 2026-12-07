@@ -16,11 +16,18 @@ export const analyticsEnabled =
   process.env.NODE_ENV === "production" ||
   process.env.NEXT_PUBLIC_POSTHOG_DEV === "1";
 
-// Google Ads conversion tracking for /d1-audit. Both values are public and come
-// from the "Submit lead form" conversion action in Google Ads: its event snippet
-// has send_to: 'AW-XXXXXXXXXX/label'. While either is empty, no Google code
-// loads and the CSP in next.config.ts stays closed to Google.
-export const GOOGLE_ADS = { id: "AW-816530279", auditRequestLabel: "P8I3CLK1p8QdEOeGrYUD" };
+// Google Ads conversion tracking for /d1-audit. All values are public and come
+// from the conversion actions' event snippets in Google Ads (send_to:
+// 'AW-XXXXXXXXXX/label'). While the id or auditRequestLabel is empty, no Google
+// code loads and the CSP in next.config.ts stays closed to Google.
+// - auditRequestLabel: "D1 Retention - Website Lead Form" (request sent).
+// - bookCallLabel: "D1 Book call click" (clicked the booking link). A softer
+//   signal used only by the D1 campaign's custom goal; empty turns it off.
+export const GOOGLE_ADS = {
+  id: "AW-816530279",
+  auditRequestLabel: "P8I3CLK1p8QdEOeGrYUD",
+  bookCallLabel: "Rjr-CKH9nccdEOeGrYUD",
+};
 export const googleAdsConfigured = Boolean(
   GOOGLE_ADS.id && GOOGLE_ADS.auditRequestLabel,
 );

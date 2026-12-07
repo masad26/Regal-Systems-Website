@@ -53,3 +53,12 @@ export function reportAuditRequest() {
     send_to: `${GOOGLE_ADS.id}/${GOOGLE_ADS.auditRequestLabel}`,
   });
 }
+
+/** Tells Google Ads that a visitor clicked through to book a call. */
+export function reportBookCall() {
+  if (!loaded || !canTrack() || !GOOGLE_ADS.bookCallLabel) return;
+  gtag("event", "conversion", {
+    send_to: `${GOOGLE_ADS.id}/${GOOGLE_ADS.bookCallLabel}`,
+    transport_type: "beacon",
+  });
+}
