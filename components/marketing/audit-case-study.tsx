@@ -18,7 +18,7 @@ export function AuditCaseStudy() {
             of players were still there on day seven.
           </p>
           <p className="mb-7 text-lg leading-relaxed text-text-muted text-pretty">
-            We audited it, kept the story, and cut the stops between levels
+            We played it through, kept the story, and cut the stops between levels
             from 10 to 2.
           </p>
           <Link

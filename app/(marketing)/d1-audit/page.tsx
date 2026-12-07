@@ -25,8 +25,8 @@ import { auditFaqs, auditFitFor } from "@/content/d1-audit";
 import { auditOffer } from "@/config/d1-audit";
 
 const TITLE =
-  "D1 Retention Audit | Why Players Leave Your Puzzle Game on Day One | Regal Systems";
-// Shown under the image when the link is shared. TITLE keeps "audit" for search.
+  "Day One Fix List | Why Players Leave Your Puzzle Game on Day One | Regal Systems";
+// Shown under the image when the link is shared.
 const SHARE_TITLE = "Why Players Quit Your Game on Day One, and What to Fix First";
 const DESCRIPTION =
   "In 7 days, we'll show you why players quit your puzzle or hybrid-casual game on day one and what to fix first. $500, money back if you're not happy.";
@@ -43,7 +43,7 @@ export function generateMetadata(): Metadata {
       url: "/d1-audit",
       siteName: SITE_NAME,
       type: "website",
-      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "Find out why players quit your game on day one. The D1 Retention Diagnosis by Regal Systems." }],
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "Find out why players quit your game on day one. The Day One Fix List by Regal Systems." }],
     },
     twitter: {
       card: "summary_large_image",
@@ -134,8 +134,8 @@ export default function D1AuditPage() {
         data={[
           organizationSchema(),
           serviceSchema({
-            name: "D1 Retention Diagnosis",
-            serviceType: "Day-one retention audit for mobile puzzle and hybrid-casual games",
+            name: "Day One Fix List",
+            serviceType: "Day-one retention review for mobile puzzle and hybrid-casual games",
             description: DESCRIPTION,
           }),
           faqPageSchema(auditFaqs),

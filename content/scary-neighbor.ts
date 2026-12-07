@@ -4,9 +4,9 @@
 
 export const scaryNeighbor = {
   slug: "scary-neighbor-10-stops-to-2",
-  title: "Game Audit Case Study: 10 Stops Between Levels Cut to 2",
+  title: "Player Retention Case Study: 10 Stops Between Levels Cut to 2",
   description:
-    "Scary Neighbor had over 500,000 downloads but kept about 2% of players to day seven. We audited it and cut the stops between levels from 10 to 2.",
+    "Scary Neighbor had over 500,000 downloads but kept about 2% of players to day seven. We played it through and cut the stops between levels from 10 to 2.",
 };
 
 export const SCARY_NEIGHBOR_HREF = `/case-studies/${scaryNeighbor.slug}`;

@@ -164,8 +164,8 @@ export default function ScaryNeighborPage() {
             </h1>
             <p className={body}>
               The game had over 500,000 downloads on Google Play, but only about
-              2% of players were still there on day seven. We audited it, kept
-              the story, and cut the stops between levels from 10 to 2.
+              2% of players were still there on day seven. We played it
+              through, kept the story, and cut the stops between levels from 10 to 2.
             </p>
             <div className="mt-10 grid gap-5 sm:grid-cols-3">
               {storyShots.map((s) => (

@@ -16,7 +16,7 @@ export function AuditOffer() {
 
         <div className="rounded-md border border-border bg-surface p-6 shadow-sm sm:p-8">
           <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3 border-b border-border pb-6">
-            <h3 className="text-xl font-bold tracking-tight">D1 Retention Diagnosis</h3>
+            <h3 className="text-xl font-bold tracking-tight">Day One Fix List</h3>
             <p className="font-mono text-4xl font-bold text-brand dark:text-gold">{price}</p>
           </div>
           <ul className="mb-7 flex flex-col gap-3.5">

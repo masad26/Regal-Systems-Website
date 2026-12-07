@@ -18,7 +18,7 @@ export function AuditHero() {
 
       <div className="relative mx-auto max-w-3xl px-4 text-center sm:px-7">
         <p className="mb-5 font-mono text-xs font-semibold tracking-[0.1em] text-gold-text uppercase text-balance">
-          D1 Retention Diagnosis: a 7-day game audit
+          Day One Fix List: ready in 7 days
         </p>
 
         <h1 className="mb-6 text-4xl leading-[1.08] font-bold tracking-tight text-balance sm:text-5xl">
