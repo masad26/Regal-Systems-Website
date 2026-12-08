@@ -33,10 +33,10 @@ export function AuditForm() {
   useEffect(() => {
     if (state.status === "success" && state.email) reportAuditRequest();
     if (state.status === "success" && state.email && posthog.__loaded) {
-      posthog.identify(state.email, { name: state.name, studio: state.studio });
+      posthog.identify(state.email, { name: state.name });
       posthog.capture("audit_request_submitted", {
         buying_installs: state.buyingInstalls,
-        gave_retention: state.gaveRetention,
+        gave_notes: state.gaveNotes,
       });
     }
     if (state.status === "error" && posthog.__loaded) {
@@ -63,8 +63,10 @@ export function AuditForm() {
       action={formAction}
       className="flex flex-col gap-5"
       data-event="audit_form_submit"
-      onFocus={() => {
-        // Funnel middle: first time the visitor clicks into any field.
+      onInput={() => {
+        // Funnel middle: first character typed or option picked. Not on focus,
+        // because on phones a stray tap or a scroll-to-form button focuses a
+        // field without any intent to fill it in.
         if (started.current) return;
         started.current = true;
         if (posthog.__loaded) posthog.capture("audit_form_started");
@@ -112,64 +114,19 @@ export function AuditForm() {
         </div>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor="audit-studio" className={labelClass}>
-            Studio name
-          </label>
-          <input
-            id="audit-studio"
-            name="studio"
-            type="text"
-            autoComplete="organization"
-            required
-            className={inputClass}
-          />
-        </div>
-        <div>
-          <label htmlFor="audit-game" className={labelClass}>
-            Game link: App Store or Google Play
-          </label>
-          <input
-            id="audit-game"
-            name="game"
-            type="url"
-            inputMode="url"
-            placeholder="https://"
-            required
-            className={inputClass}
-          />
-        </div>
-      </div>
-
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor="audit-retention" className={labelClass}>
-            Day-1 retention on your main platform, %{optional}
-          </label>
-          <input
-            id="audit-retention"
-            name="retention"
-            type="number"
-            inputMode="decimal"
-            min={0}
-            max={100}
-            step="0.1"
-            className={inputClass}
-          />
-        </div>
-        <div>
-          <label htmlFor="audit-platform" className={labelClass}>
-            Main platform and country{optional}
-          </label>
-          <input
-            id="audit-platform"
-            name="platformCountry"
-            type="text"
-            placeholder="e.g. Android, US"
-            className={inputClass}
-          />
-        </div>
+      <div>
+        <label htmlFor="audit-game" className={labelClass}>
+          Game link: App Store or Google Play
+        </label>
+        <input
+          id="audit-game"
+          name="game"
+          type="url"
+          inputMode="url"
+          placeholder="https://"
+          required
+          className={inputClass}
+        />
       </div>
 
       <fieldset>
@@ -197,7 +154,13 @@ export function AuditForm() {
         <label htmlFor="audit-notes" className={labelClass}>
           Anything else we should know?{optional}
         </label>
-        <textarea id="audit-notes" name="notes" rows={4} className={inputClass} />
+        <textarea
+          id="audit-notes"
+          name="notes"
+          rows={3}
+          placeholder="e.g. Day-1 retention is 22% on Android in the US"
+          className={inputClass}
+        />
       </div>
 
       {state.status === "error" && (
