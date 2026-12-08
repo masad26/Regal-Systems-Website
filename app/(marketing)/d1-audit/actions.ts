@@ -12,9 +12,8 @@ export type AuditRequestState = {
   game?: string;
   // Returned on success so the client can identify the lead in PostHog.
   email?: string;
-  studio?: string;
   buyingInstalls?: string;
-  gaveRetention?: boolean;
+  gaveNotes?: boolean;
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -32,14 +31,11 @@ export async function submitAuditRequest(
 
   const name = field("name");
   const email = field("email");
-  const studio = field("studio");
   const game = field("game");
-  const retention = field("retention");
-  const platformCountry = field("platformCountry");
   const buyingInstalls = field("buyingInstalls");
   const notes = field("notes");
 
-  if (!name || !email || !studio || !game || !buyingInstalls) {
+  if (!name || !email || !game || !buyingInstalls) {
     return { status: "error", error: "Please fill in all required fields." };
   }
   if (!EMAIL_RE.test(email)) {
@@ -54,15 +50,6 @@ export async function submitAuditRequest(
       error: "Please enter your game's App Store or Google Play link.",
     };
   }
-  if (retention) {
-    const n = Number(retention);
-    if (!Number.isFinite(n) || n < 0 || n > 100) {
-      return {
-        status: "error",
-        error: "Day-1 retention should be a percentage between 0 and 100.",
-      };
-    }
-  }
   if (!BUYING_INSTALLS_OPTIONS.includes(buyingInstalls)) {
     return { status: "error", error: "Please choose whether you're buying installs." };
   }
@@ -70,15 +57,12 @@ export async function submitAuditRequest(
   try {
     await sendLeadEmail({
       to: auditOffer.contactEmail,
-      subject: `D1 Audit request: ${studio} (${name})`,
+      subject: `D1 Audit request: ${name} (${email.split("@")[1]})`,
       replyTo: email,
       lines: [
         { label: "Name", value: name },
         { label: "Work email", value: email },
-        { label: "Studio", value: studio },
         { label: "Game link", value: game },
-        { label: "Day-1 retention (%)", value: retention || "Not given" },
-        { label: "Main platform and country", value: platformCountry || "Not given" },
         { label: "Buying installs", value: buyingInstalls },
         { label: "Anything else", value: notes || "None" },
         ...leadContextLines(formData),
@@ -96,8 +80,7 @@ export async function submitAuditRequest(
     name,
     game,
     email,
-    studio,
     buyingInstalls,
-    gaveRetention: Boolean(retention),
+    gaveNotes: Boolean(notes),
   };
 }
