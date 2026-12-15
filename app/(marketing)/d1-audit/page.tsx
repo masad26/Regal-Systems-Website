@@ -89,7 +89,7 @@ export default function D1AuditPage() {
                 day. We&rsquo;ll tell you honestly whether we can help. If
                 we can, we&rsquo;ll send the NDA and next steps.
               </p>
-              <Button href="#audit-name" arrow event="audit_form_cta" className="mt-7 justify-center">
+              <Button href="#audit-email" arrow event="audit_form_cta" className="mt-7 justify-center">
                 Send us your game
               </Button>
             </div>
