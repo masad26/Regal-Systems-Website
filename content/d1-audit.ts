@@ -148,4 +148,3 @@ export const auditFaqs = [
   },
 ];
 
-export const BUYING_INSTALLS_OPTIONS = ["Yes", "No", "Planning to"];

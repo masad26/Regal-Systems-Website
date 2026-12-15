@@ -2,18 +2,16 @@
 
 import { sendLeadEmail } from "@/lib/email/resend";
 import { auditOffer } from "@/config/d1-audit";
-import { BUYING_INSTALLS_OPTIONS } from "@/content/d1-audit";
 import { leadContextLines } from "@/lib/analytics/lead-context-lines";
 
 export type AuditRequestState = {
   status: "idle" | "success" | "error";
   error?: string;
-  name?: string;
-  game?: string;
-  // Returned on success so the client can identify the lead in PostHog.
+  // Returned on success so the client can identify the lead in PostHog, and
+  // on error so the form can put the typed address back.
   email?: string;
-  buyingInstalls?: string;
-  gaveNotes?: boolean;
+  gameLive?: boolean;
+  payingInstalls?: boolean;
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -24,47 +22,34 @@ export async function submitAuditRequest(
 ): Promise<AuditRequestState> {
   const field = (key: string) => String(formData.get(key) ?? "").trim();
 
+  const email = field("email");
+  const gameLive = formData.get("gameLive") === "yes";
+  const payingInstalls = formData.get("payingInstalls") === "yes";
+
   // Honeypot: real visitors never fill this field.
   if (field("company_website")) {
-    return { status: "success", name: field("name"), game: field("game") };
+    return { status: "success", email };
   }
 
-  const name = field("name");
-  const email = field("email");
-  const game = field("game");
-  const buyingInstalls = field("buyingInstalls");
-  const notes = field("notes");
-
-  if (!name || !email || !game || !buyingInstalls) {
-    return { status: "error", error: "Please fill in all required fields." };
-  }
   if (!EMAIL_RE.test(email)) {
-    return { status: "error", error: "Please enter a valid work email." };
-  }
-  try {
-    const url = new URL(game);
-    if (url.protocol !== "https:" && url.protocol !== "http:") throw new Error();
-  } catch {
     return {
       status: "error",
-      error: "Please enter your game's App Store or Google Play link.",
+      error: "Please enter a valid email so we can reply.",
+      email,
+      gameLive,
+      payingInstalls,
     };
-  }
-  if (!BUYING_INSTALLS_OPTIONS.includes(buyingInstalls)) {
-    return { status: "error", error: "Please choose whether you're buying installs." };
   }
 
   try {
     await sendLeadEmail({
       to: auditOffer.contactEmail,
-      subject: `D1 Audit request: ${name} (${email.split("@")[1]})`,
+      subject: `Day One Fix List request: ${email.split("@")[1]}`,
       replyTo: email,
       lines: [
-        { label: "Name", value: name },
-        { label: "Work email", value: email },
-        { label: "Game link", value: game },
-        { label: "Buying installs", value: buyingInstalls },
-        { label: "Anything else", value: notes || "None" },
+        { label: "Email", value: email },
+        { label: "Game is live", value: gameLive ? "Yes" : "No" },
+        { label: "Paying for installs", value: payingInstalls ? "Yes" : "No" },
         ...leadContextLines(formData),
       ],
     });
@@ -72,15 +57,11 @@ export async function submitAuditRequest(
     return {
       status: "error",
       error: `Something went wrong sending your details. Please email ${auditOffer.contactEmail} directly.`,
+      email,
+      gameLive,
+      payingInstalls,
     };
   }
 
-  return {
-    status: "success",
-    name,
-    game,
-    email,
-    buyingInstalls,
-    gaveNotes: Boolean(notes),
-  };
+  return { status: "success", email, gameLive, payingInstalls };
 }
