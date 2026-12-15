@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const FULL_TEXT = "> regal_systems --init";
+const FULL_TEXT = "> unity game development studio, since 2018";
 
 export function HeroEyebrow() {
   const [text, setText] = useState("");

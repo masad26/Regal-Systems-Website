@@ -29,18 +29,19 @@ export function Hero() {
         <HeroEyebrow />
 
         <h1 className="mb-6 text-5xl leading-[1.06] font-bold tracking-tight text-balance sm:text-6xl animate-rise [animation-delay:300ms]">
-          The price. The proof. <em className="not-italic text-brand dark:text-gold">Before the call.</em>
+          Your game is stuck or nearly done.{" "}
+          <em className="not-italic text-brand dark:text-gold">We ship it and get it earning.</em>
         </h1>
 
         <p className="mx-auto mb-10 max-w-xl text-lg leading-relaxed text-text-muted text-pretty animate-rise [animation-delay:480ms]">
-          Regal Systems builds for two kinds of ambition: indie studios shipping
-          the next great game, and founders shipping the next great product.
-          Real prices, real metrics, no sales call required to find out either.
+          Regal Systems takes over unfinished Unity projects, adds ads and
+          in-app purchases, and launches on Google Play and the App Store.
+          40+ projects delivered, with the price shown before the call.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-3.5 animate-rise [animation-delay:640ms]">
           <Button href="/estimator" arrow>
-            Estimate your project
+            See your price
           </Button>
           <Button href="/contact" variant="ghost">
             Book a call

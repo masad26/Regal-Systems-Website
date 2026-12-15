@@ -13,9 +13,9 @@ import { breadcrumbSchema } from "@/lib/seo/breadcrumb";
 
 export function generateMetadata(): Metadata {
   return {
-    title: { absolute: "Regal Systems: Coding Your Ideas" },
+    title: { absolute: "Unity Game Development Studio | Regal Systems" },
     description:
-      "Regal Systems builds for two kinds of ambition: indie game studios shipping the next great game, and founders shipping the next great product. Real prices, real metrics, no sales call required to find out either.",
+      "Unity game development studio. We finish stuck or nearly done games, add ads and in-app purchases, and launch on Google Play and the App Store.",
     alternates: { canonical: "/" },
   };
 }
