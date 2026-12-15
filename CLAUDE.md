@@ -58,25 +58,35 @@ What actually exists right now, so the target diagram above isn't mistaken for w
 ```
 app/
   layout.tsx                              # root layout — Poppins + JetBrains Mono via next/font, metadataBase + title template
-  globals.css                             # brand tokens (light + prefers-color-scheme dark) as Tailwind v4 @theme
+  globals.css                             # brand tokens (light + prefers-color-scheme dark) as Tailwind v4 @theme; fixed navy/navy-deep
+                                          # tokens for the dark homepage bands (same in both themes); motion utilities: animate-float,
+                                          # animate-glow-pulse, marquee-track, .hl (gold highlighter), .reveal (scroll-driven rise via
+                                          # animation-timeline: view(), skipped where unsupported); all off under prefers-reduced-motion
   icon.png                                # favicon, from brand-assets/logo
   (marketing)/
-    page.tsx                              # homepage — assembles the components/marketing/* sections below, own generateMetadata + Organization/BreadcrumbList JSON-LD
+    page.tsx                              # homepage — assembles the components/marketing/* sections below, own generateMetadata + Organization/BreadcrumbList/FAQPage JSON-LD
     game-development-outsourcing/
       page.tsx                            # game lane page — own generateMetadata + Service/Organization JSON-LD
+      [problem]/page.tsx                  # 5 game problem offer pages (see "Problem offer pages" below)
     startup-app-development/
+      [problem]/page.tsx                  # 2 startup problem offer pages (see "Problem offer pages" below)
       page.tsx                            # startup lane page — own generateMetadata + Service/Organization JSON-LD; a named 4-step process section stands in for stats/case studies (no real startup case-study data yet)
     case-studies/
       page.tsx                            # index — lists all content/case-studies.ts entries as cards
       scary-neighbor-10-stops-to-2/page.tsx # media-heavy audit case study with its own layout; copy in content/scary-neighbor.ts, media in
                                           # public/case-studies/scary-neighbor/. Featured on the index and, as audit-case-study.tsx, on /d1-audit
-      [slug]/page.tsx                     # detail page — generateStaticParams + dynamicParams=false (404s unknown slugs), Article JSON-LD
+      [slug]/page.tsx                     # detail page — generateStaticParams + dynamicParams=false (404s unknown slugs), Article JSON-LD;
+                                          # where it started / what we did / result, optional client-approved video, lane-matched CtaBand
     pricing/
       page.tsx                            # real pricing by service line (tiered/hourly/flat/custom/free), from content/pricing.ts — Organization + FAQPage JSON-LD
     estimator/
-      page.tsx, actions.ts                # lead form ('use server' action via useActionState) — emails project details through lib/email/resend.ts; confirmation message branches on the selected service's billing type
-    contact/
-      page.tsx, actions.ts                # general contact form, same Resend delivery path
+      page.tsx, actions.ts                # "Free project review" (URL kept as /estimator so existing links work). Since 2026-12-15 the form has
+                                          # four fields: name, email, "What problem are you facing?" (a dropdown of the 7 problem offers plus
+                                          # "Something else, or not sure") and optional project details. Picking a problem shows what its free
+                                          # first step contains and renames the button. ?offer=<key> pre-picks the problem; older
+                                          # ?service=<value> links map to an offer (offerKeyForService). Lead email: Problem, Offer, Service,
+                                          # details. Page: navy-deep hero, steps, a client quote, count-up track record; success screen
+                                          # has a gold tick burst (honeypot submit shows it without sending, handy for testing)
     privacy/
       page.tsx                            # privacy policy: forms (Resend), PostHog analytics + recordings, cookie/storage table, processors, rights.
                                           # Must stay in step with what the site actually collects; bump LAST_UPDATED when it changes.
@@ -87,21 +97,48 @@ app/
                                           # components/marketing/audit-*. The fix gets one short "After the report" section (price credited
                                           # within 30 days of the report); it is sold on the findings call, not on this page. /d1-fix (the $1,500 bundle) is left untouched alongside it.
 components/
-  marketing/       # site-header, hero (+ hero-eyebrow client component), pillars-strip,
-                   # lanes-section, pricing-preview, cta-band, site-footer, case-study-card
+  marketing/       # site-header (+ site-nav-links client component: Home, an "Offers" menu that expands on click
+                   # to list all 7 problem offers with their free first step, Case Studies; the
+                   # Game Dev / Startups links were replaced 2026-12-15, lane pages stay linked from the menu
+                   # and footer; below md the same links live in a menu-button panel), hero (+ hero-eyebrow client component; navy-deep since 2026-12-15 with a tilted,
+                   # floating wall of 9 shipped game icons, download/live-games badges and testimonial avatars;
+                   # the icon wall is desktop-only), home-proof-strip
+                   # (count-up track-record stats via count-up.tsx, a looping marquee of all 12 shipped Google Play
+                   # game icons, Scary Neighbor line, Upwork link; sits right under the hero; pillars-strip was
+                   # removed 2026-12-15 as redundant), problem-icon (inline SVG icons for the services cards),
+                   # services-by-problem (replaced lanes-section 2026-12-15: services grouped by the
+                   # visitor's problem, "My game is stuck" etc., game group first, prices read from
+                   # content/services.ts, a navy "Not sure which?" card links to the free review),
+                   # how-it-works (navy-deep band; named 4-step process after services: Review, Quote, Build, Ship;
+                   # promises must match /estimator and /pricing: 24h plan, fixed quote, NDA on request), pricing-preview (6th homepage section: 4 starting-price cards read from content/pricing.ts, free-review bar; no link to /pricing), home-testimonials (7th: 3 attributed client quotes with photo, role, company and a highlighted specific claim; data in content/testimonials.ts, photos in public/testimonials/), home-faq (8th: objection-handling FAQ in native <details>, same items emitted as FAQPage JSON-LD on the homepage; data and the owner-confirmed facts behind it in content/home-faq.ts), cta-band (9th/closing, navy-deep band, shared by home, lane, pricing and case-study pages: one main review button + two lighter options, email one question or book a 30-min Calendly call from config/d1-audit.ts; lane="startup" swaps in startup copy on /startup-app-development), site-footer, case-study-card
                    # (shared by the case-studies index, home-case-studies, and
-                   # game-dev-case-studies), home-case-studies (top 2 on the homepage),
+                   # game-dev-case-studies), home-case-studies (5th homepage section, rebuilt 2026-12-15 from real Upwork contracts in the "Case studies from real contracts" Claude Doc: featured strategy-game demo with the client-approved YouTube video, plus 4 before/after cards; data and its rules (no client names or amounts without consent, no casino work) in content/home-case-studies.ts),
                    # game-dev-hero, game-dev-stats, game-dev-services, game-dev-engagement,
                    # game-dev-case-studies (all game-lane case studies),
                    # startup-hero, startup-process, startup-services, startup-engagement,
-                   # estimator-form, contact-form (both 'use client', honeypot + useActionState),
+                   # estimator-form ('use client', honeypot + useActionState; the /contact page and contact-form were
+                   # removed 2026-12-15: /contact 308-redirects to /estimator, and every "Book a call" button opens
+                   # Calendly in a new tab via bookCallHref in config/contact.ts),
                    # pricing-tier-group, pricing-service-card, pricing-faq
-  ui/              # button.tsx
+  ui/              # button.tsx (variants incl. gold-bright and ghost-navy for navy surfaces)
 content/
-  case-studies.ts  # interim hardcoded case study data (4 real, game-lane, from case_study/Case Studies.pdf)
-                   # — field shape matches the future Payload CaseStudies collection 1:1 so swapping
-                   # in a real local-API fetch later is mechanical
+  case-studies.ts  # interim hardcoded case study data: 6 real Upwork contracts (4 game, 2 startup), rebuilt
+                   # 2026-12-15 from the "Case studies from real contracts" Claude Doc
+                   # (https://claude.ai/artifact/DJhS1cqDjU9u7Pcv3AR8Zy). No client names, photos or amounts until
+                   # the client agrees; no casino work; only results on record. Old slugs 308-redirect via
+                   # retiredCaseStudySlugs + next.config.ts redirects()
+  problem-offers.ts # one Hormozi-style offer per homepage problem card: pain, free first step, value equation,
+                   # 4 steps with "you do / it costs", worries + fixes, stack, bonuses, guarantee, price, proof.
+                   # Owner-confirmed rules in its header comment (no scarcity, no extra guarantees without asking)
   services.ts      # estimator's service-line list — value/label/lane/billing type (hourly/tiered/flat/custom/free)/priceNote; real pricing supplied by the user
+  shipped-games.ts # homepage proof strip data: track-record stats + shipped games. Download counts are
+                   # Google Play's "X+" floors across both studio accounts (17th Game Street, Fork Studio)
+                   # plus client apps, checked 2026-12-15; "$300K+" is what clients paid us, not client revenue.
+                   # Icons self-hosted in public/games/ (CSP img-src is 'self')
+  testimonials.ts  # homepage testimonials, shaped like the future Payload Testimonials collection. Quotes are
+                   # verbatim from content/case-studies.ts (gaps marked with …); names, titles, companies and
+                   # photos checked on LinkedIn 2026-12-15; all three clients gave permission to be named with photo
+                   # here (confirmed by the owner 2026-12-15), which doesn't extend to naming them in case studies
   pricing.ts       # full /pricing page data — tiers, flat/hourly rates, FAQ copy for the FAQPage schema
 proxy.ts                   # Next 16 "proxy" (formerly middleware): sets the rs_cr consent-region cookie
 instrumentation-client.ts  # PostHog init (opted out by default where consent is required) + global [data-event] click tracking + first-touch attribution (localStorage rs_first_touch)
@@ -117,17 +154,21 @@ lib/
 public/brand/      # logo-navy.png, logo-white.png, mark-navy.png — copied from brand-assets/logo
 ```
 
-Not yet built: the `(payload)` route group, Payload itself (no `collections/`, no `/admin`), and the `/blog`, `/blog/[slug]`, and `/about` routes. `/game-development-outsourcing`'s stats (since 2018, 40+ Upwork projects, 3,000+ hours, $300K+ revenue, Top Rated Upwork status, 2 Play Store accounts managed), Unity-first engine positioning, and its 4 linked case studies are real business facts/content supplied directly by the user, not placeholders. All 4 case studies are currently `lane: "game"` — the startup lane still has none, so its case-study proof stays placeholder until real data arrives.
+Not yet built: the `(payload)` route group, Payload itself (no `collections/`, no `/admin`), and the `/blog`, `/blog/[slug]`, and `/about` routes. `/game-development-outsourcing`'s stats (since 2018, 40+ Upwork projects, 3,000+ hours, $300K+ revenue, Top Rated Upwork status, 2 Play Store accounts managed), Unity-first engine positioning, are real business facts supplied directly by the user, not placeholders. Of the 6 case studies, 4 are `lane: "game"` (shown on the game lane page) and 2 are `lane: "startup"` (the app rescue and the 3D-world takeover); the startup lane page doesn't show them yet.
 
 Pricing is real, not placeholder: $30/hour for Co-Development & Production Support, QA, and Dedicated Product Team; tiered fixed-fee for Full-Cycle Game Development ($5k/$10k/$20k) and MVP Development ($8k/$15k/$30k+); a flat $1,000 for Porting (conditional on a bug-free, performance-ready build, otherwise QA's hourly rate applies first); free for the Product Scope Sprint (24-hour turnaround report, no charge); custom-quoted for Art/Animation/VFX and AI Feature Integration. See `content/pricing.ts` and `content/services.ts`.
 
-Analytics on `/d1-audit` (live since December 2026): any element with `data-event="..."` becomes a PostHog event of that name. The page also sends `audit_section_viewed` (per section, via `components/analytics/section-view-tracker.tsx`), `audit_calculator_used`, `audit_form_started` (first character typed or option picked; until 2026-12-08 it fired on focus, so older counts run higher), `audit_form_error` (now also fired for client-side email errors; the form is `noValidate`, email plus two checkboxes "game is live" / "paying for installs", since 2026-12-15), and `audit_request_submitted` (after server success, plus `identify` by email). Audit lead emails include the visitor's first-touch source and a session replay link. Session replay (inputs masked) and heatmaps are on. The PostHog dashboard "D1 Audit landing page" holds the visit-to-request funnel, interest signals, and section-reach insights. Other pages get pageviews and `data-event` clicks only; the estimator/contact forms don't send lead context yet.
+Analytics on `/d1-audit` (live since December 2026): any element with `data-event="..."` becomes a PostHog event of that name. The page also sends `audit_section_viewed` (per section, via `components/analytics/section-view-tracker.tsx`), `audit_calculator_used`, `audit_form_started` (first character typed or option picked; until 2026-12-08 it fired on focus, so older counts run higher), `audit_form_error` (now also fired for client-side email errors; the form is `noValidate`, email plus two checkboxes "game is live" / "paying for installs", since 2026-12-15), and `audit_request_submitted` (after server success, plus `identify` by email). Audit lead emails include the visitor's first-touch source and a session replay link. Session replay (inputs masked) and heatmaps are on. The PostHog dashboard "D1 Audit landing page" holds the visit-to-request funnel, interest signals, and section-reach insights. Other pages get pageviews and `data-event` clicks only; the review form (/estimator) doesn't send lead context yet.
+
+/pricing is out of the navigation (owner's decision, 2026-12-15): nothing on the site links to it (header, footer, homepage, offer pages, FAQ) and it's not in the sitemap. The page still exists at its URL. Don't add links back without asking.
+
+Problem offer pages (added 2026-12-15): each homepage "Start with the problem you have" card opens its own page, rendered by `components/marketing/problem-offer.tsx` through the shared route factory in `lib/problem-offer-route.tsx` (static params, metadata, Service + BreadcrumbList JSON-LD). Game: `/game-development-outsourcing/finish-unfinished-unity-game`, `/game-monetization-ads-in-app-purchases`, `/publish-game-google-play-app-store`, `/game-development-from-idea`, `/game-art-animation-vfx`. Startup: `/startup-app-development/mvp-development`, `/dedicated-product-team`. Each opens with a free, pain-specific first step back within 24 hours (Rescue Plan, Revenue Leak Report, Store-Readiness Check, Game Plan, Art Brief and Quote, Product Scope Sprint, Release Plan), then the published price, then $30/hour for ongoing work. Bonuses on every offer: 14 days of free fixes, and Firebase analytics + crash reporting (not on art). Guarantee: the existing milestone fix. CTAs go to `/estimator?service=…&offer=<key>`; the form then names that offer in its heading, pre-selects the lane, and adds an "Offer" line to the lead email. All 7 are in the sitemap.
 
 Google Ads conversion tracking on `/d1-audit`: `components/analytics/google-ads-tag.tsx` loads Google's tag (only where consent allows), and `audit-form.tsx` reports a conversion after a successful request. The conversion ID and label are in `GOOGLE_ADS` in `config/analytics.ts`; emptying either turns the tag off and closes the CSP to Google's hosts. No remarketing.
 
 Email delivery (estimator + contact forms) is wired to Resend. The verified sending domain is the `contact.regalsystemstech.com` **subdomain**, not the root domain, so `RESEND_FROM_EMAIL` must be an `@contact.regalsystemstech.com` address, not `@regalsystemstech.com` — Resend rejects sends otherwise. Credentials live in `.env.local` (gitignored via the repo's `.env*` rule); `.env.example` documents the three vars (`RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `CONTACT_EMAIL_TO`) without real values. Adding Payload is the next major step — see the Tech Stack row above for the SQLite-for-now decision.
 
-Dev server: `npm run dev` — confirmed running and rendering correctly at `http://localhost:3000` (Turbopack, Next.js 16.3.1). `npm run build` confirmed statically prerendering `/`, `/game-development-outsourcing`, `/startup-app-development`, `/case-studies`, all 4 `/case-studies/[slug]` pages, `/pricing`, `/estimator`, and `/contact`. The estimator and contact forms were verified end-to-end (real browser via Playwright against a local Chrome install — the bundled Playwright Chromium isn't supported on this macOS version — real form fills, real submits, real Resend delivery, all five billing-type confirmation messages checked); that verification was ad hoc during development, not a committed test suite.
+Dev server: `npm run dev` — confirmed running and rendering correctly at `http://localhost:3000` (Turbopack, Next.js 16.3.1). `npm run build` confirmed statically prerendering `/`, `/game-development-outsourcing`, `/startup-app-development`, `/case-studies`, all 6 `/case-studies/[slug]` pages, `/pricing` and `/estimator` (/contact was removed 2026-12-15). The estimator and the since-removed contact form were verified end-to-end (real browser via Playwright against a local Chrome install — the bundled Playwright Chromium isn't supported on this macOS version — real form fills, real submits, real Resend delivery, all five billing-type confirmation messages checked); that verification was ad hoc during development, not a committed test suite.
 
 ## Coding conventions
 
@@ -145,11 +186,11 @@ Full conventions, including the SEO enforcement rules and git workflow, are in [
 
 | Task | Command | Status |
 |---|---|---|
-| Dev server | `npm run dev` | Works — serves `/`, `/game-development-outsourcing`, `/startup-app-development`, `/case-studies`, `/case-studies/[slug]`, `/pricing`, `/estimator`, and `/contact` at `localhost:3000` |
+| Dev server | `npm run dev` | Works — serves `/`, `/game-development-outsourcing`, `/startup-app-development`, `/case-studies`, `/case-studies/[slug]`, `/pricing` and `/estimator` at `localhost:3000` (`/contact` redirects to `/estimator`) |
 | Production build | `npm run build` | Works — compiles and prerenders all of the above as static content |
 | Start production server | `npm start` | Not yet verified |
 | Lint | `npm run lint` | Works (`eslint-config-next`); fixed a `react-hooks/set-state-in-effect` error in `hero-eyebrow.tsx` |
-| Run tests (estimator + contact flows) | `npx playwright test` | Not set up — no test files or Playwright config committed yet; both flows were manually verified end-to-end via an ad hoc Playwright script during development |
+| Run tests (review form flow) | `npx playwright test` | Not set up — no test files or Playwright config committed yet; both flows were manually verified end-to-end via an ad hoc Playwright script during development |
 | Dev server + `/admin` | `npm run dev` | Once Payload is installed, `/admin` will be served from the same command — no separate CMS process |
 | Deploy | push to `main` → Vercel auto-deploys | Live — Vercel project imported from `masad26/Regal-Systems-Website`, domain `regalsystemstech.com` registered/managed at Hostinger with DNS pointed at Vercel (apex `A` record, `www` `CNAME`), SSL auto-provisioned, site confirmed running in production |
 

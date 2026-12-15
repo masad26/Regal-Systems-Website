@@ -6,28 +6,27 @@ const columns = [
   {
     title: "Game Dev",
     links: [
-      { label: "Co-Development", href: "/pricing#co-development" },
-      { label: "Full-Cycle Development", href: "/pricing#full-cycle" },
-      { label: "Art & Animation", href: "/pricing#art-animation-vfx" },
-      { label: "Porting & QA", href: "/pricing#porting" },
+      { label: "Finish a stuck game", href: "/game-development-outsourcing/finish-unfinished-unity-game" },
+      { label: "Make a game earn", href: "/game-development-outsourcing/game-monetization-ads-in-app-purchases" },
+      { label: "Publish to the stores", href: "/game-development-outsourcing/publish-game-google-play-app-store" },
+      { label: "Build from an idea", href: "/game-development-outsourcing/game-development-from-idea" },
+      { label: "Art & Animation", href: "/game-development-outsourcing/game-art-animation-vfx" },
     ],
   },
   {
     title: "Startups",
     links: [
-      { label: "MVP Development", href: "/pricing#mvp-development" },
-      { label: "Product Scope Sprint", href: "/pricing#product-scope-sprint" },
-      { label: "Dedicated Team", href: "/pricing#dedicated-product-team" },
-      { label: "AI Integration", href: "/pricing#ai-feature-integration" },
+      { label: "MVP Development", href: "/startup-app-development/mvp-development" },
+      { label: "Product Scope Sprint", href: "/estimator?offer=first-version" },
+      { label: "Dedicated Team & AI", href: "/startup-app-development/dedicated-product-team" },
     ],
   },
   {
     title: "Studio",
     links: [
       { label: "Case Studies", href: "/case-studies" },
-      { label: "Pricing", href: "/pricing" },
       { label: "Estimator", href: "/estimator" },
-      { label: "Contact", href: "/contact" },
+      { label: "Email us", href: "mailto:contact@regalsystemstech.com" },
     ],
   },
 ];

@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import path from "path";
 import { googleAdsConfigured } from "./config/analytics";
+import { retiredCaseStudySlugs } from "./content/case-studies";
 
 const isDev = process.env.NODE_ENV !== "production";
 
@@ -37,6 +38,19 @@ const nextConfig: NextConfig = {
   // PostHog reverse proxy (see config/analytics.ts). Its API paths use
   // trailing slashes, which Next would otherwise redirect away.
   skipTrailingSlashRedirect: true,
+  // Case studies rebuilt from real contracts on 2026-12-15: old slugs keep working.
+  async redirects() {
+    return [
+      ...Object.entries(retiredCaseStudySlugs).map(([slug, destination]) => ({
+        source: `/case-studies/${slug}`,
+        destination,
+        permanent: true,
+      })),
+      // The contact page and its form were removed 2026-12-15; the free
+      // review form is the one way in now.
+      { source: "/contact", destination: "/estimator", permanent: true },
+    ];
+  },
   async rewrites() {
     return [
       {

@@ -23,8 +23,9 @@ The two audiences get separate pillar pages, not one blended service page — mi
 | `/case-studies/*` | Article (+ reviewRating if scored) | Carries the quantified outcome into rich results |
 | `/game-development-outsourcing` | Service + Organization | Keeps the game-dev lane independently indexable |
 | `/startup-app-development` | Service + Organization | Keeps the startup lane independently indexable |
+| `/game-development-outsourcing/[problem]`, `/startup-app-development/[problem]` | Service + Organization + BreadcrumbList | One offer page per homepage problem ("My game is stuck" etc.), from `content/problem-offers.ts`; the lane stays in the URL and each page links only to its own lane's case studies |
 | `/estimator` | WebApplication | Signals a tool, not a landing page |
-| Homepage | Organization + BreadcrumbList | Breadcrumb should reflect the two-lane structure |
+| Homepage | Organization + BreadcrumbList + FAQPage | Breadcrumb should reflect the two-lane structure; FAQPage (added 2026-12-15) comes from the same `content/home-faq.ts` items the visible FAQ renders, so they can't drift apart |
 
 Implementation: JSON-LD comes from shared builders in `lib/seo/`, one per schema type in the table above — never hand-rolled per page. Every route exports `generateMetadata`; no page ships without a title and description, including CMS-driven ones (pull from the content's own SEO fields with a fallback).
 

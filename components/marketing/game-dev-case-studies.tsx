@@ -13,11 +13,11 @@ export function GameDevCaseStudies() {
             Proven in numbers
           </p>
           <h2 className="mb-3.5 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-            Real Unity launches, titled by their outcome
+            Real Unity contracts, and what changed
           </h2>
           <p className="text-text-muted text-pretty">
-            Every engagement below shipped to a real store listing, with a
-            client on record. Not a logo wall, a metric.
+            Every case study below comes from a real contract, with the
+            result on record. Not a logo wall, a before and after.
           </p>
         </div>
 

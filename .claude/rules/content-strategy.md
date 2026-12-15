@@ -14,12 +14,14 @@ Source of truth: `research/outsourcing-field-scan.pdf` — a competitive scan of
 
 ## Value proposition
 
-**Site-wide thesis:** "Most studios in this space ask you to trust them on faith — a call, a quote, a logo wall. We show you the price and the proof first."
+**Site-wide thesis:** "Most studios in this space ask you to trust them on faith — a call, a quote, a logo wall. We show you the proof first, and a fixed quote before any work starts."
 
-- **Priced upfront** — a stated band or flat fee per service, not "request a quote."
+**Homepage lead (decided 2026-12-15):** the homepage leads with the game lane, because about 80% of past agency work is Unity/game-tech: "Your game is stuck or nearly done. We ship it and get it earning." The main CTA is a **free project review** (written fix plan + fixed quote within 24 hours, NDA on request), not an instant price: rescue and finishing work can't be quoted honestly before someone looks at the project. Published rates (e.g. $30/hour) and the `/pricing` page stay as price signals.
+
+- **Fixed quote first** — published rates where the work is predictable; for everything else, a fixed quote in writing after a free review, never an open-ended "request a quote."
 - **Proven in numbers** — every case study carries a metric, not just a client name and logo.
 - **Built for your world** — two real engagement models, not one generic service list stretched across both audiences.
-- **Start lighter** — a scoped estimate before a sales call.
+- **Start lighter** — a free project review (24-hour written fix plan) before a sales call.
 
 **Game dev lane:** "Plug in where you need us — a co-dev sprint, an art pass, a full build — without losing your team's fingerprints on the game."
 **Startup lane:** "A scoped MVP, a stated price, a real deadline — see the number before you ever book a call."
@@ -49,4 +51,4 @@ Source of truth: `research/outsourcing-field-scan.pdf` — a competitive scan of
 
 Full sitemap and page-by-page content checklist (what's ready to draft vs. blocked on real pricing/case-study data) live in the discovery-phase **Site Blueprint** artifact. Top-level structure:
 
-`/` · `/game-development-outsourcing` · `/startup-app-development` · `/pricing` · `/case-studies` + `/case-studies/[slug]` · `/estimator` · `/about` · `/contact`
+`/` · `/game-development-outsourcing` · `/startup-app-development` · `/pricing` · `/case-studies` + `/case-studies/[slug]` · `/estimator` · `/about` (`/contact` was removed 2026-12-15; it redirects to `/estimator`)

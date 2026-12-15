@@ -55,7 +55,7 @@ export default function StartupAppDevelopmentPage() {
         <StartupProcess />
         <StartupServices />
         <StartupEngagement />
-        <CtaBand />
+        <CtaBand lane="startup" />
       </main>
       <SiteFooter />
       <JsonLd data={[organizationSchema(), ...services.map(serviceSchema)]} />
