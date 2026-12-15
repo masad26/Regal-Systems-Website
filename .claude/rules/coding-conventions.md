@@ -32,4 +32,4 @@ Full detail in `seo.md`. The non-negotiables:
 
 - Conventional commits (`feat:`, `fix:`, `content:` for collection/schema changes).
 - `main` protected; feature branches per page or collection.
-- Playwright covers the conversion-critical paths only — the estimator flow and the contact form submission — not full page-by-page UI coverage, which would be high-maintenance against normal marketing-content churn.
+- Playwright covers the conversion-critical paths only — the free review form (/estimator) submission, the one lead form since the contact page was removed on 2026-12-15 — not full page-by-page UI coverage, which would be high-maintenance against normal marketing-content churn.

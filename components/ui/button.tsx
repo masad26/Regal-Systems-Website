@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 type ButtonProps = {
   href: string;
   children: ReactNode;
-  variant?: "gold" | "gold-bright" | "ghost" | "ghost-invert";
+  variant?: "gold" | "gold-bright" | "ghost" | "ghost-invert" | "ghost-navy";
   arrow?: boolean;
   className?: string;
   /** Analytics hook: rendered as data-event for a future tracking script. */
@@ -25,6 +25,9 @@ const variants = {
   // fight the way passing a conflicting `text-*` className override would.
   "ghost-invert":
     "bg-transparent text-brand-ink border border-brand-ink/35 hover:border-gold",
+  // On the fixed navy surfaces (bg-navy / bg-navy-deep), which stay navy in dark mode.
+  "ghost-navy":
+    "bg-white/5 text-white border border-white/30 hover:border-gold-bright hover:bg-white/10",
 };
 
 export function Button({
@@ -52,7 +55,16 @@ export function Button({
   // the pathname isn't changing (e.g. clicking #contact while already
   // scrolled elsewhere on the same page).
   // Static files (e.g. a PDF) also get a plain anchor: they aren't routes.
-  if (href.startsWith("#") || /\.[a-z0-9]+$/i.test(href)) {
+  // External links (e.g. the Calendly booking page) open in a new tab.
+  if (/^https?:\/\//.test(href)) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={combinedClassName} data-event={event}>
+        {content}
+      </a>
+    );
+  }
+
+  if (href.startsWith("#") || href.startsWith("mailto:") || /\.[a-z0-9]+$/i.test(href)) {
     return (
       <a href={href} className={combinedClassName} data-event={event}>
         {content}

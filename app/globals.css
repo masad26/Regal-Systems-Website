@@ -28,6 +28,10 @@
   /* Buttons on navy surfaces: lighter gold, 5.68:1 against #2F3A65. */
   --gold-bright: #dcb56c;
   --gold-bright-ink: #201804;
+  /* Fixed navy surfaces (hero, How it works, closing band). Unlike --brand,
+     these don't lighten in dark mode, so they stay the brand navy everywhere. */
+  --navy: #2f3a65;
+  --navy-deep: #1b2246;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -71,6 +75,8 @@
   --color-gold-cta-ink: var(--gold-cta-ink);
   --color-gold-bright: var(--gold-bright);
   --color-gold-bright-ink: var(--gold-bright-ink);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
   --font-display: var(--font-poppins);
   --font-mono: var(--font-jetbrains);
 }
@@ -126,4 +132,119 @@ body {
 
 .cursor-blink {
   animation: blink 1s steps(1) infinite;
+}
+
+/* ---------- Homepage motion and accents ---------- */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--gold-bright) 45%, transparent); }
+  50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--gold-bright) 0%, transparent); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 2.6s ease-out infinite;
+}
+
+/* Infinite row: the track holds the items twice and slides by half its width. */
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Gold highlighter behind a key word in a heading. */
+.hl {
+  background-image: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--gold) 38%, transparent),
+    color-mix(in srgb, var(--gold) 18%, transparent)
+  );
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 100% 0.42em;
+  padding-inline: 0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Rise into view while scrolling. Browsers without scroll-driven animations
+   simply show the content, so nothing is ever hidden by mistake. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 5% entry 45%;
+  }
+  .hl {
+    animation: hl-grow linear both;
+    animation-timeline: view();
+    animation-range: entry 30% cover 35%;
+  }
+}
+
+@keyframes hl-grow {
+  from { background-size: 0% 0.42em; }
+  to { background-size: 100% 0.42em; }
+}
+
+/* Header menus (Offers, mobile) drop in. */
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+.menu-in {
+  animation: menu-in 0.18s ease-out;
+}
+
+/* Review form success: the tick pops in and gold dots burst outward. */
+@keyframes pop-in {
+  0% { transform: scale(0.3); opacity: 0; }
+  60% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.pop-in {
+  animation: pop-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+@keyframes confetti {
+  0% { transform: translate(-50%, -50%) rotate(var(--angle)) translateY(0) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-70px) scale(0.4); opacity: 0; }
+}
+.confetti {
+  animation: confetti 0.9s ease-out 0.15s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop-in,
+  .confetti {
+    animation: none !important;
+  }
+  .confetti {
+    display: none;
+  }
+  .menu-in,
+  .reveal,
+  .hl,
+  .marquee-track,
+  .animate-float,
+  .animate-glow-pulse {
+    animation: none !important;
+  }
+  .hl {
+    background-size: 100% 0.42em;
+  }
 }

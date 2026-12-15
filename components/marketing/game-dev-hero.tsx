@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { bookCallHref } from "@/config/contact";
 
 export function GameDevHero() {
   return (
@@ -37,7 +38,7 @@ export function GameDevHero() {
           <Button href="/estimator" arrow>
             Get a scoped estimate
           </Button>
-          <Button href="/contact" variant="ghost">
+          <Button href={bookCallHref} variant="ghost" event="game_hero_call_click">
             Book a call
           </Button>
         </div>

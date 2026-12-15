@@ -19,7 +19,7 @@ app/
     blog/[slug]/page.tsx
     estimator/page.tsx             // 'use client' form, server action submit
     about/page.tsx
-    contact/page.tsx
+    // contact/ was removed 2026-12-15: /contact redirects to /estimator, calls book through Calendly
   (payload)/
     admin/[[...segments]]/page.tsx // Payload admin UI mount point
   api/[...]                        // Payload's REST/GraphQL endpoints

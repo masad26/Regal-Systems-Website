@@ -2,7 +2,7 @@ import { pricingFaqs } from "@/content/pricing";
 
 export function PricingFaq() {
   return (
-    <section className="bg-surface-sunken py-24">
+    <section id="faq" className="scroll-mt-20 bg-surface-sunken py-24">
       <div className="mx-auto max-w-3xl px-7">
         <div className="mb-14 text-center">
           <p className="mb-3.5 font-mono text-xs font-semibold tracking-[0.1em] text-gold-text uppercase">

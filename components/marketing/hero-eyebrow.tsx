@@ -22,9 +22,9 @@ export function HeroEyebrow() {
   }, []);
 
   return (
-    <p className="mb-6 inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-gold-text uppercase animate-rise [animation-delay:100ms]">
+    <p className="mb-6 inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-gold-bright uppercase animate-rise [animation-delay:100ms]">
       <span className="font-mono">{text}</span>
-      <span className="cursor-blink inline-block h-4 w-[7px] bg-gold" aria-hidden="true" />
+      <span className="cursor-blink inline-block h-4 w-[7px] bg-gold-bright" aria-hidden="true" />
     </p>
   );
 }

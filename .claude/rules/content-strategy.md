@@ -51,4 +51,4 @@ Source of truth: `research/outsourcing-field-scan.pdf` — a competitive scan of
 
 Full sitemap and page-by-page content checklist (what's ready to draft vs. blocked on real pricing/case-study data) live in the discovery-phase **Site Blueprint** artifact. Top-level structure:
 
-`/` · `/game-development-outsourcing` · `/startup-app-development` · `/pricing` · `/case-studies` + `/case-studies/[slug]` · `/estimator` · `/about` · `/contact`
+`/` · `/game-development-outsourcing` · `/startup-app-development` · `/pricing` · `/case-studies` + `/case-studies/[slug]` · `/estimator` · `/about` (`/contact` was removed 2026-12-15; it redirects to `/estimator`)
