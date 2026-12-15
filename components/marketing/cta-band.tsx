@@ -23,7 +23,7 @@ export function CtaBand() {
         </h2>
         <p className="mb-9 text-brand-ink/75">
           Tell us where it&rsquo;s stuck. You get a written fix plan and a fixed
-          quote, free, with no call needed. NDA available on request.
+          quote, free, with no sales call needed. NDA available on request.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3.5">
           <Button href="/estimator" variant="gold-bright" arrow>

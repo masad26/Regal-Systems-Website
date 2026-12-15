@@ -50,7 +50,7 @@ export function Hero() {
 
         <p className="mx-auto mt-6 max-w-md text-sm text-text-muted text-pretty animate-rise [animation-delay:760ms]">
           Tell us where your game is stuck. Within 24 hours you get a written
-          fix plan and a fixed quote. No call needed.
+          fix plan and a fixed quote. No sales call needed.
         </p>
       </div>
     </section>

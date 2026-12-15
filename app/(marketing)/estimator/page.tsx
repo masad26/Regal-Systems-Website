@@ -42,7 +42,7 @@ export default async function EstimatorPage({ searchParams }: Props) {
             </h1>
             <p className="text-text-muted text-pretty">
               Within 24 hours you get a written fix plan and a fixed quote,
-              free, with no call needed. Ongoing support runs a flat
+              free, with no sales call needed. Ongoing support runs a flat
               ${HOURLY_RATE}/hour.
             </p>
           </div>
