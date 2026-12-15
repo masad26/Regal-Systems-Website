@@ -74,7 +74,9 @@ app/
     pricing/
       page.tsx                            # real pricing by service line (tiered/hourly/flat/custom/free), from content/pricing.ts — Organization + FAQPage JSON-LD
     estimator/
-      page.tsx, actions.ts                # lead form ('use server' action via useActionState) — emails project details through lib/email/resend.ts; confirmation message branches on the selected service's billing type
+      page.tsx, actions.ts                # "Free project review" request (since 2026-12-15; URL kept as /estimator so existing links work). Visitor describes where the
+                                          # project is stuck, plus an optional build/repo/store link; promise is a written fix plan + fixed quote within 24 hours, NDA on request.
+                                          # 'use server' action via useActionState emails it through lib/email/resend.ts; confirmation branches on the service's billing type
     contact/
       page.tsx, actions.ts                # general contact form, same Resend delivery path
     privacy/

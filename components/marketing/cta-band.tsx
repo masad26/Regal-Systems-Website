@@ -19,15 +19,15 @@ export function CtaBand() {
           Coding your ideas
         </p>
         <h2 className="mb-4 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-          See your number before you book a call
+          Send us your game. Get a fix plan in 24 hours.
         </h2>
         <p className="mb-9 text-brand-ink/75">
-          Three questions, one estimate. Then decide whether it&rsquo;s worth
-          a conversation.
+          Tell us where it&rsquo;s stuck. You get a written fix plan and a fixed
+          quote, free, with no call needed. NDA available on request.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3.5">
           <Button href="/estimator" arrow>
-            Start your estimate
+            Get a free project review
           </Button>
           <Button href="/contact" variant="ghost-invert">
             Book a call instead

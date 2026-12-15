@@ -2,16 +2,16 @@ import { Button } from "@/components/ui/button";
 
 const faqs = [
   {
-    q: "How much does an MVP cost?",
-    a: "A stated band, not a range you have to negotiate for. Published on /pricing, tied to scope you choose upfront.",
-  },
-  {
-    q: "What's included in a Scope Sprint?",
-    a: "A free, fixed-length discovery engagement that ends in a detailed report within 24 hours: the low-commitment first step, not a sales pitch.",
+    q: "How much will it cost to fix my game?",
+    a: "Every game is stuck in its own way, so we look first. Send it in and within 24 hours you get a written fix plan and a fixed quote, free.",
   },
   {
     q: "Do you work hourly or fixed-fee?",
-    a: "Both, by service line: co-dev support runs hourly, MVP builds run fixed-fee. Stated plainly, either way.",
+    a: "Both. Ongoing support runs a flat $30/hour. Fixed-scope work runs a fixed fee, agreed before we start.",
+  },
+  {
+    q: "Will you sign an NDA?",
+    a: "Yes. Ask for one in the review form and we sign it before you share any code or builds.",
   },
 ];
 
@@ -21,14 +21,14 @@ export function PricingPreview() {
       <div className="mx-auto max-w-6xl px-7">
         <div className="mx-auto mb-14 max-w-xl text-center">
           <p className="mb-3.5 font-mono text-xs font-semibold tracking-[0.1em] text-gold-text uppercase">
-            No &ldquo;request a quote&rdquo; games
+            Straight answers
           </p>
           <h2 className="mb-3.5 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-            Every question a competitor won&rsquo;t answer, answered
+            What it costs, and how we get to the number
           </h2>
           <p className="text-text-muted text-pretty">
-            Most studios in this space make you book a call to learn what
-            things cost. Ours is a page, not a phone call.
+            Most studios make you book a call before they talk numbers. We
+            review your project first and give you a fixed quote in writing.
           </p>
         </div>
 

@@ -33,7 +33,7 @@ export function SiteHeader() {
             Book a call
           </Button>
           <Button href="/estimator" arrow className="max-sm:px-5">
-            Get an estimate
+            Free project review
           </Button>
         </div>
       </div>

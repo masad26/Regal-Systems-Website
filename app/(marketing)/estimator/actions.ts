@@ -25,6 +25,7 @@ export async function submitEstimatorRequest(
   const lane = String(formData.get("lane") ?? "").trim();
   const serviceValue = String(formData.get("service") ?? "");
   const details = String(formData.get("details") ?? "").trim();
+  const link = String(formData.get("link") ?? "").trim();
 
   if (!name || !email || !serviceValue || !details) {
     return { status: "error", error: "Please fill in all required fields." };
@@ -37,7 +38,7 @@ export async function submitEstimatorRequest(
 
   try {
     await sendLeadEmail({
-      subject: `New estimate request: ${service.label}`,
+      subject: `New project review request: ${service.label}`,
       replyTo: email,
       lines: [
         { label: "Name", value: name },
@@ -46,6 +47,7 @@ export async function submitEstimatorRequest(
         { label: "Lane", value: lane || "-" },
         { label: "Service", value: service.label },
         { label: "Project details", value: details },
+        { label: "Build / repo / store link", value: link || "-" },
       ],
     });
   } catch {

@@ -1,8 +1,8 @@
 const pillars = [
   {
     num: "01",
-    title: "Priced upfront",
-    body: "A stated band or flat fee per service, never “request a quote.”",
+    title: "Fixed quote first",
+    body: "We look at your project and agree a fixed price before any work starts.",
   },
   {
     num: "02",
@@ -17,7 +17,7 @@ const pillars = [
   {
     num: "04",
     title: "Start lighter",
-    body: "A scoped estimate before a sales call, not instead of one.",
+    body: "A free project review in 24 hours, before any sales call.",
   },
 ];
 

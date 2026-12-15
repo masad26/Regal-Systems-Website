@@ -36,17 +36,22 @@ export function Hero() {
         <p className="mx-auto mb-10 max-w-xl text-lg leading-relaxed text-text-muted text-pretty animate-rise [animation-delay:480ms]">
           Regal Systems takes over unfinished Unity projects, adds ads and
           in-app purchases, and launches on Google Play and the App Store.
-          40+ projects delivered, with the price shown before the call.
+          40+ projects delivered, with a fixed quote before any work starts.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-3.5 animate-rise [animation-delay:640ms]">
           <Button href="/estimator" arrow>
-            See your price
+            Get a free project review
           </Button>
           <Button href="/contact" variant="ghost">
             Book a call
           </Button>
         </div>
+
+        <p className="mx-auto mt-6 max-w-md text-sm text-text-muted text-pretty animate-rise [animation-delay:760ms]">
+          Tell us where your game is stuck. Within 24 hours you get a written
+          fix plan and a fixed quote. No call needed.
+        </p>
       </div>
     </section>
   );

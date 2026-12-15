@@ -114,13 +114,28 @@ export function EstimatorForm({ initialService }: { initialService?: string }) {
 
       <div>
         <label htmlFor="details" className="mb-1.5 block text-sm font-semibold">
-          What are you building, and what features do you need?
+          Where is your project now, and where is it stuck?
         </label>
         <textarea
           id="details"
           name="details"
           required
           rows={5}
+          className={inputClass}
+        />
+      </div>
+
+      <div>
+        <label htmlFor="link" className="mb-1.5 block text-sm font-semibold">
+          Build, repo or store link{" "}
+          <span className="font-normal text-text-faint">(optional)</span>
+        </label>
+        <input
+          id="link"
+          name="link"
+          type="text"
+          inputMode="url"
+          placeholder="TestFlight, Play Store, GitHub, Drive..."
           className={inputClass}
         />
       </div>
@@ -134,8 +149,13 @@ export function EstimatorForm({ initialService }: { initialService?: string }) {
         disabled={pending}
         className="group inline-flex items-center justify-center gap-2 rounded-[3px] bg-gold px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-gold-ink transition-transform duration-200 hover:-translate-y-px hover:shadow-lg focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2 disabled:opacity-60"
       >
-        {pending ? "Sending..." : "Get my estimate"}
+        {pending ? "Sending..." : "Get my free review"}
       </button>
+
+      <p className="text-center text-xs text-text-muted">
+        NDA available on request. Mention it above and we&rsquo;ll sign one
+        before you share any code or builds.
+      </p>
     </form>
   );
 }
