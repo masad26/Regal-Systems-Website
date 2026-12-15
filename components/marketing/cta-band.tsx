@@ -26,7 +26,7 @@ export function CtaBand() {
           quote, free, with no call needed. NDA available on request.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3.5">
-          <Button href="/estimator" arrow>
+          <Button href="/estimator" variant="gold-bright" arrow>
             Get a free project review
           </Button>
           <Button href="/contact" variant="ghost-invert">

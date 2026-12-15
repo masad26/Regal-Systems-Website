@@ -20,6 +20,14 @@
      brand-assets/ and is used for backgrounds/large text/CTAs, where it
      already passes. */
   --gold-text: #7a5e1c;
+  /* Primary buttons. Same hue as --gold, more saturated (74% vs 57%) so the
+     fill reads as gold rather than brown on light surfaces; label contrast
+     5.01:1. --gold itself stays the brand hex for tags, accents and text. */
+  --gold-cta: #b8861c;
+  --gold-cta-ink: #1b1f33;
+  /* Buttons on navy surfaces: lighter gold, 5.68:1 against #2F3A65. */
+  --gold-bright: #dcb56c;
+  --gold-bright-ink: #201804;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -39,6 +47,8 @@
     --gold-soft: #262010;
     /* Dark mode's --gold already clears 4.5:1 on dark surfaces, so reuse it. */
     --gold-text: #dcb56c;
+    --gold-cta: #dcb56c;
+    --gold-cta-ink: #201804;
   }
 }
 
@@ -57,6 +67,10 @@
   --color-gold-ink: var(--gold-ink);
   --color-gold-soft: var(--gold-soft);
   --color-gold-text: var(--gold-text);
+  --color-gold-cta: var(--gold-cta);
+  --color-gold-cta-ink: var(--gold-cta-ink);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-bright-ink: var(--gold-bright-ink);
   --font-display: var(--font-poppins);
   --font-mono: var(--font-jetbrains);
 }

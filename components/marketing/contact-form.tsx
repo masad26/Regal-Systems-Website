@@ -70,7 +70,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={pending}
-        className="group inline-flex items-center justify-center gap-2 rounded-[3px] bg-gold px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-gold-ink transition-transform duration-200 hover:-translate-y-px hover:shadow-lg focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2 disabled:opacity-60"
+        className="group inline-flex items-center justify-center gap-2 rounded-[3px] bg-gold-cta px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-gold-cta-ink transition-transform duration-200 hover:-translate-y-px hover:shadow-lg focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2 disabled:opacity-60"
       >
         {pending ? "Sending..." : "Send message"}
       </button>

@@ -254,7 +254,7 @@ export default function ScaryNeighborPage() {
               one and what to fix first. {usd(auditOffer.price)}, money back if
               you&rsquo;re not happy.
             </p>
-            <Button href="/d1-audit" arrow event="case_study_audit_cta">
+            <Button href="/d1-audit" variant="gold-bright" arrow event="case_study_audit_cta">
               Find out why players leave
             </Button>
           </div>
