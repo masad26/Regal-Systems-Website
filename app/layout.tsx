@@ -44,6 +44,12 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     images: ["/og/default.jpg"],
   },
+  // Google Search Console ownership (URL-prefix property
+  // https://www.regalsystemstech.com/, added 2026-12-16). Keep this tag:
+  // removing it un-verifies the property.
+  verification: {
+    google: "ce8nl7-GillAcrNxgLW0bGFltpHJzP6LtWaVMx7nU8g",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
