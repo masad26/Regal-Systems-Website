@@ -88,7 +88,7 @@ export default async function CaseStudyPage({ params }: Props) {
             </dl>
 
             {cs.video && (
-              <div className="mb-12 overflow-hidden rounded-md border border-border bg-brand">
+              <div className="mb-12 overflow-hidden rounded-md border border-border bg-navy">
                 <YouTubeLite
                   id={cs.video.id}
                   title={cs.video.title}

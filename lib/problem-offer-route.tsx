@@ -12,6 +12,7 @@ import { JsonLd } from "@/lib/seo/json-ld";
 import { organizationSchema } from "@/lib/seo/organization";
 import { serviceSchema } from "@/lib/seo/service";
 import { breadcrumbSchema } from "@/lib/seo/breadcrumb";
+import { socialImageMetadata } from "@/lib/seo/social";
 import {
   getOffer,
   getOffersByLane,
@@ -35,6 +36,13 @@ export function problemOfferRoute(lane: Lane) {
       title: offer.metaTitle,
       description: offer.metaDescription,
       alternates: { canonical: offerHref(offer) },
+      ...socialImageMetadata({
+        path: offerHref(offer),
+        title: offer.metaTitle,
+        description: offer.metaDescription,
+        image: `/og/${offer.slug}.jpg`,
+        alt: `${offer.metaTitle}. ${offer.entry.name} in 24 hours.`,
+      }),
     };
   }
 

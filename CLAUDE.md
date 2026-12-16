@@ -58,7 +58,8 @@ What actually exists right now, so the target diagram above isn't mistaken for w
 ```
 app/
   layout.tsx                              # root layout — Poppins + JetBrains Mono via next/font, metadataBase + title template
-  globals.css                             # brand tokens (light + prefers-color-scheme dark) as Tailwind v4 @theme; fixed navy/navy-deep
+  globals.css                             # brand tokens (light + prefers-color-scheme dark) as Tailwind v4 @theme; dark mode uses neutral
+                                          # charcoal bg/surface/border (since 2026-12-16), not navy, so the navy bands stand out at night; fixed navy/navy-deep
                                           # tokens for the dark homepage bands (same in both themes); motion utilities: animate-float,
                                           # animate-glow-pulse, marquee-track, .hl (gold highlighter), .reveal (scroll-driven rise via
                                           # animation-timeline: view(), skipped where unsupported); all off under prefers-reduced-motion
@@ -156,20 +157,24 @@ lib/
 public/brand/      # logo-navy.png, logo-white.png, mark-navy.png — copied from brand-assets/logo
 public/og/default.jpg # 1200x630 link-preview image for every page (set in app/layout.tsx openGraph + twitter); the Scary
                    # Neighbor case study uses its own. Rendered 2026-12-16 from a temporary page in the hero's design and
-                   # screenshotted with headless Chrome; redo that way if the headline or stats change
+                   # screenshotted with headless Chrome; redo that way if the headline or stats change.
+                   # The 7 offer pages and /startup-app-development have their own cards, public/og/<slug>.jpg
+                   # (added 2026-12-16): headline, the free first step and what's in it, and the price. Wired
+                   # through lib/seo/social.ts (socialImageMetadata), which re-sends siteName/locale/type because
+                   # Next replaces the root openGraph object. Regenerate if an offer's free step or price changes
 ```
 
 Not yet built: the `(payload)` route group, Payload itself (no `collections/`, no `/admin`), and the `/blog`, `/blog/[slug]`, and `/about` routes. `/game-development-outsourcing`'s stats (since 2018, 40+ Upwork projects, 3,000+ hours, $300K+ revenue, Top Rated Upwork status, 2 Play Store accounts managed), Unity-first engine positioning, are real business facts supplied directly by the user, not placeholders. Of the 6 case studies, 4 are `lane: "game"` (shown on the game lane page) and 2 are `lane: "startup"` (the app rescue and the 3D-world takeover); the startup lane page shows the 2 startup ones (since 2026-12-16).
 
 Pricing is real, not placeholder: $30/hour for Co-Development & Production Support, QA, and Dedicated Product Team; tiered fixed-fee for Full-Cycle Game Development ($5k/$10k/$20k) and MVP Development ($8k/$15k/$30k+); a flat $1,000 for Porting (conditional on a bug-free, performance-ready build, otherwise QA's hourly rate applies first); free for the Product Scope Sprint (24-hour turnaround report, no charge); custom-quoted for Art/Animation/VFX and AI Feature Integration. See `content/pricing.ts` and `content/services.ts`.
 
-Analytics: any element with `data-event="..."` becomes a PostHog event of that name (global click tracking in `instrumentation-client.ts`); every page gets pageviews and these clicks. Section-view tracking, lead context in lead emails (`lib/analytics/lead-context*.ts`) and `identify` by email were only wired to the removed /d1-audit form; the review form (/estimator) doesn't send lead context yet.
+Analytics: any element with `data-event="..."` becomes a PostHog event of that name (global click tracking in `instrumentation-client.ts`); every page gets pageviews and these clicks. The review form (/estimator) sends lead context with each lead email (first source, landing page, referrer, replay link via `lib/analytics/lead-context*.ts`) and fires `review_request_submitted` (`review_form_error` on errors).
 
 Removed pages (owner's decision, 2026-12-16): `/pricing`, `/puzzle` and `/ai-course` were deleted and now 404 on purpose; `/d1-fix` and `/d1-audit` (the $500 Day One Fix List, removed the same day) 308-redirect to `/game-development-outsourcing/game-monetization-ads-in-app-purchases` (next.config.ts). Contact email, Calendly and Upwork links now live in `config/contact.ts`. Published prices still show on the homepage pricing cards and on each offer page. Don't bring these pages back without asking.
 
 Problem offer pages (added 2026-12-15): each homepage "Start with the problem you have" card opens its own page, rendered by `components/marketing/problem-offer.tsx` through the shared route factory in `lib/problem-offer-route.tsx` (static params, metadata, Service + BreadcrumbList JSON-LD). Game: `/game-development-outsourcing/finish-unfinished-unity-game`, `/game-monetization-ads-in-app-purchases`, `/publish-game-google-play-app-store`, `/game-development-from-idea`, `/game-art-animation-vfx`. Startup: `/startup-app-development/mvp-development`, `/dedicated-product-team`. Each opens with a free, pain-specific first step back within 24 hours (Rescue Plan, Revenue Leak Report, Store-Readiness Check, Game Plan, Art Brief and Quote, Product Scope Sprint, Release Plan), then the published price, then $30/hour for ongoing work. Bonuses on every offer: 14 days of free fixes, and Firebase analytics + crash reporting (not on art). Guarantee: the existing milestone fix. CTAs go to `/estimator?service=…&offer=<key>`; the form then names that offer in its heading, pre-selects the lane, and adds an "Offer" line to the lead email. All 7 are in the sitemap.
 
-Google Ads conversion tracking: no page loads Google's tag since /d1-audit was removed (2026-12-16). `components/analytics/google-ads-tag.tsx`, `lib/analytics/google-ads.ts` and `GOOGLE_ADS` in `config/analytics.ts` are kept for moving conversion tracking to the review form; the privacy page no longer mentions Google Ads, so update it when that happens.
+Google Ads conversion tracking (moved to the review form 2026-12-16): `<GoogleAdsTag />` loads on the 7 offer pages and on /estimator, and the review form reports a conversion once the server accepts a request (`GOOGLE_ADS.reviewRequestLabel` in `config/analytics.ts`, reusing the "D1 Retention - Website Lead Form" action). Consent-gated like PostHog; the privacy page and cookie banner both mention ad measurement, so keep them in step.
 
 Email delivery (estimator + contact forms) is wired to Resend. The verified sending domain is the `contact.regalsystemstech.com` **subdomain**, not the root domain, so `RESEND_FROM_EMAIL` must be an `@contact.regalsystemstech.com` address, not `@regalsystemstech.com` — Resend rejects sends otherwise. Credentials live in `.env.local` (gitignored via the repo's `.env*` rule); `.env.example` documents the three vars (`RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `CONTACT_EMAIL_TO`) without real values. Adding Payload is the next major step — see the Tech Stack row above for the SQLite-for-now decision.
 

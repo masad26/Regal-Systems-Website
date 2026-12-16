@@ -71,7 +71,7 @@ export function HomeCaseStudies() {
 
         {/* Featured: the one project whose client approved the demo video. */}
         <article className="reveal mb-5 grid overflow-hidden rounded-md border border-border bg-surface shadow-[0_24px_60px_-30px_rgb(27_34_70/0.45)] lg:grid-cols-[1.15fr_1fr]">
-          <div className="bg-brand lg:flex lg:items-center">
+          <div className="bg-navy lg:flex lg:items-center">
             <div className="w-full">
               <YouTubeLite
                 id={f.video.id}

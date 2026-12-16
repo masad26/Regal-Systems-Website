@@ -36,13 +36,16 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0c0f1e;
-    --surface: #161a31;
-    --surface-sunken: #10132480;
-    --text: #edeef6;
-    --text-muted: #9fa4c0;
-    --text-faint: #8288a8;
-    --border: #262b49;
+    /* Neutral charcoal, not navy: with navy here too, the fixed navy bands,
+       the cards and the page all read as one blue at night. Keeping these
+       neutral lets the navy bands stay the brand moments. */
+    --bg: #0e0f13;
+    --surface: #181a21;
+    --surface-sunken: #12131880;
+    --text: #edeef2;
+    --text-muted: #a4a7b3;
+    --text-faint: #898c99;
+    --border: #2b2e38;
     --brand: #8892cc;
     --brand-ink: #0c0f1e;
     --brand-soft: #1c2140;

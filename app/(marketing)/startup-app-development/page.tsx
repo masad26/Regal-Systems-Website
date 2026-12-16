@@ -10,13 +10,24 @@ import { SiteFooter } from "@/components/marketing/site-footer";
 import { JsonLd } from "@/lib/seo/json-ld";
 import { organizationSchema } from "@/lib/seo/organization";
 import { serviceSchema } from "@/lib/seo/service";
+import { socialImageMetadata } from "@/lib/seo/social";
+
+const title = "MVP Development Agency for Startups | Product Scope Sprints";
+const description =
+  "MVP development for startups at a stated price and a real deadline. Start with a free Product Scope Sprint: a written scope and fixed price within 24 hours.";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "MVP Development Agency for Startups | Product Scope Sprints",
-    description:
-      "MVP development for startups at a stated price and a real deadline. Start with a free Product Scope Sprint: a written scope and fixed price within 24 hours.",
+    title,
+    description,
     alternates: { canonical: "/startup-app-development" },
+    ...socialImageMetadata({
+      path: "/startup-app-development",
+      title,
+      description,
+      image: "/og/startup-app-development.jpg",
+      alt: "MVP development for startups. A stated price and a real deadline. Free Product Scope Sprint in 24 hours.",
+    }),
   };
 }
 
