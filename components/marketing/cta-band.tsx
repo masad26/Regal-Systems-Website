@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { auditOffer } from "@/config/d1-audit";
+import { contactEmail, bookingUrl } from "@/config/contact";
 
 // Closing call to action, shared by the homepage, lane pages, pricing and
 // case studies. One main action (the free review) plus two lighter ways in for
@@ -11,11 +11,13 @@ const copy = {
     heading: "Send us your game. Get a fix plan in 24 hours.",
     body: "Tell us where it's stuck. You get a written fix plan and a fixed quote, free.",
     button: "Get a free project review",
+    href: "/estimator",
   },
   startup: {
     heading: "Send us your idea. Get a scope report in 24 hours.",
     body: "Tell us what you want to build. You get a written scope, plan and fixed price, free.",
     button: "Get a free scope report",
+    href: "/estimator?offer=first-version",
   },
 };
 
@@ -23,8 +25,8 @@ const promises = ["Free", "Within 24 hours", "No sales call", "NDA on request"];
 
 export function CtaBand({ lane = "game" }: { lane?: "game" | "startup" }) {
   const c = copy[lane];
-  const email = auditOffer.contactEmail;
-  const booking = auditOffer.bookingUrl;
+  const email = contactEmail;
+  const booking = bookingUrl;
 
   return (
     <section
@@ -51,7 +53,7 @@ export function CtaBand({ lane = "game" }: { lane?: "game" | "startup" }) {
         </h2>
         <p className="mx-auto mb-8 max-w-lg text-white/75 text-pretty">{c.body}</p>
 
-        <Button href="/estimator" variant="gold-bright" arrow event="cta_band_review_click">
+        <Button href={c.href} variant="gold-bright" arrow event="cta_band_review_click">
           {c.button}
         </Button>
 

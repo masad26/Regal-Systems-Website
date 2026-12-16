@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/marketing/site-header";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { ScaryNeighborVideo } from "@/components/marketing/scary-neighbor-video";
 import { Button } from "@/components/ui/button";
-import { auditOffer, usd } from "@/config/d1-audit";
+import { getOfferByKey, offerReviewHref } from "@/content/problem-offers";
 import {
   SCARY_NEIGHBOR_HREF,
   SCARY_NEIGHBOR_MEDIA,
@@ -34,6 +34,7 @@ export function generateMetadata(): Metadata {
       type: "article",
       images: [{ url: `${SCARY_NEIGHBOR_MEDIA}/s2.jpg`, width: 900, height: 436, alt: "Scary Neighbor" }],
     },
+    twitter: { card: "summary_large_image", images: [`${SCARY_NEIGHBOR_MEDIA}/s2.jpg`] },
   };
 }
 
@@ -146,6 +147,11 @@ function StopsBar({ label, value, gold }: { label: string; value: number; gold?:
   );
 }
 
+// Closing call to action: the free first step of the "Make a game earn" offer,
+// the closest fit for a retention story (it replaced the /d1-audit link).
+const leakOffer = getOfferByKey("not-earning");
+const leakReviewHref = leakOffer ? offerReviewHref(leakOffer) : "/estimator";
+
 export default function ScaryNeighborPage() {
   return (
     <>
@@ -250,12 +256,12 @@ export default function ScaryNeighborPage() {
           <div className={wrap}>
             <h2 className={h2}>Find out where your players leave</h2>
             <p className="mb-8 max-w-2xl text-lg leading-relaxed opacity-85 text-pretty">
-              In 7 days, we&rsquo;ll show you why players quit your game on day
-              one and what to fix first. {usd(auditOffer.price)}, money back if
-              you&rsquo;re not happy.
+              Send us your game. Within 24 hours you get a free Revenue Leak
+              Report: where players quit, where ads and in-app purchases are
+              missing, and a fixed price to fix it.
             </p>
-            <Button href="/d1-audit" variant="gold-bright" arrow event="case_study_audit_cta">
-              Find out why players leave
+            <Button href={leakReviewHref} variant="gold-bright" arrow event="case_study_leak_report_cta">
+              Get my free Revenue Leak Report
             </Button>
           </div>
         </section>

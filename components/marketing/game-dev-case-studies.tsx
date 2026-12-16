@@ -2,8 +2,22 @@ import Link from "next/link";
 import { getCaseStudiesByLane } from "@/content/case-studies";
 import { CaseStudyCard } from "@/components/marketing/case-study-card";
 
-export function GameDevCaseStudies() {
-  const cases = getCaseStudiesByLane("game");
+// Lane case studies, used by both lane pages. The heading changes per lane;
+// the cards only ever show that lane's case studies (links stay in-cluster).
+const copy = {
+  game: {
+    heading: "Real Unity contracts, and what changed",
+    body: "Every case study below comes from a real contract, with the result on record. Not a logo wall, a before and after.",
+  },
+  startup: {
+    heading: "Products we took over and finished",
+    body: "Two real contracts where the original developers had gone. Where each product started, what we did and what happened next.",
+  },
+};
+
+export function GameDevCaseStudies({ lane = "game" }: { lane?: "game" | "startup" }) {
+  const cases = getCaseStudiesByLane(lane);
+  const c = copy[lane];
 
   return (
     <section id="case-studies" className="py-24">
@@ -13,12 +27,9 @@ export function GameDevCaseStudies() {
             Proven in numbers
           </p>
           <h2 className="mb-3.5 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-            Real Unity contracts, and what changed
+            {c.heading}
           </h2>
-          <p className="text-text-muted text-pretty">
-            Every case study below comes from a real contract, with the
-            result on record. Not a logo wall, a before and after.
-          </p>
+          <p className="text-text-muted text-pretty">{c.body}</p>
         </div>
 
         <div className="grid gap-5 md:grid-cols-2">

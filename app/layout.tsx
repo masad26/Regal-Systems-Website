@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/seo/constants";
 import { Poppins, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { CookieConsent } from "@/components/analytics/cookie-consent";
@@ -16,13 +17,33 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://regalsystemstech.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Regal Systems: Coding Your Ideas",
     template: "%s | Regal Systems",
   },
   description:
     "Regal Systems builds for two kinds of ambition: indie game studios shipping the next great game, and founders shipping the next great product.",
+  // Link preview for every page that doesn't set its own (the Scary Neighbor
+  // case study does). Rendered from the homepage hero design at 1200x630 and
+  // saved as a JPG (~210 KB) so WhatsApp and LinkedIn load it reliably.
+  openGraph: {
+    type: "website",
+    siteName: "Regal Systems",
+    locale: "en_US",
+    images: [
+      {
+        url: "/og/default.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Regal Systems, Unity game development studio: your game is stuck or nearly done, we ship it and get it earning.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/og/default.jpg"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

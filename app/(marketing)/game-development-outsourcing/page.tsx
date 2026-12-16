@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { GameDevHero } from "@/components/marketing/game-dev-hero";
-import { GameDevStats } from "@/components/marketing/game-dev-stats";
-import { GameDevServices } from "@/components/marketing/game-dev-services";
+import { HomeProofStrip } from "@/components/marketing/home-proof-strip";
+import { ServicesByProblem } from "@/components/marketing/services-by-problem";
+import { HowItWorks } from "@/components/marketing/how-it-works";
 import { GameDevEngagement } from "@/components/marketing/game-dev-engagement";
 import { GameDevCaseStudies } from "@/components/marketing/game-dev-case-studies";
+import { HomeTestimonials } from "@/components/marketing/home-testimonials";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { JsonLd } from "@/lib/seo/json-ld";
@@ -13,9 +15,9 @@ import { serviceSchema } from "@/lib/seo/service";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Unity Game Development Outsourcing for Indie Studios",
+    title: "Unity Game Development Company and Outsourcing Studio",
     description:
-      "Unity game co-development, full-cycle builds, art/VFX, and porting & QA for indie studios. Top Rated Upwork agency delivering since 2018.",
+      "Unity game development company for indie studios. We finish stuck games, add ads and in-app purchases, and launch on both stores. Free 24-hour review.",
     alternates: { canonical: "/game-development-outsourcing" },
   };
 }
@@ -43,7 +45,7 @@ const services = [
     name: "Porting & QA",
     serviceType: "Game porting and QA outsourcing",
     description:
-      "Cross-platform porting and certification backed by two actively managed Play Store accounts.",
+      "Porting to Android and iOS, testing, and Google Play and App Store submission, backed by two Play Store accounts we manage.",
   },
 ];
 
@@ -53,10 +55,12 @@ export default function GameDevelopmentOutsourcingPage() {
       <SiteHeader />
       <main id="main-content">
         <GameDevHero />
-        <GameDevStats />
-        <GameDevServices />
+        <HomeProofStrip source="game" />
+        <ServicesByProblem lane="game" source="game" />
+        <HowItWorks />
         <GameDevEngagement />
         <GameDevCaseStudies />
+        <HomeTestimonials source="game" />
         <CtaBand />
       </main>
       <SiteFooter />

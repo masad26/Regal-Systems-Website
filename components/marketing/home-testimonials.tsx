@@ -17,7 +17,7 @@ function QuoteText({ t }: { t: Testimonial }) {
   );
 }
 
-export function HomeTestimonials() {
+export function HomeTestimonials({ source = "home" }: { source?: string }) {
   return (
     <section id="testimonials" aria-labelledby="testimonials-heading" className="py-24">
       <div className="mx-auto max-w-6xl px-7">
@@ -73,7 +73,7 @@ export function HomeTestimonials() {
                 {t.caseStudySlug && (
                   <Link
                     href={`/case-studies/${t.caseStudySlug}`}
-                    data-event={`home_testimonial_${t.slug}`}
+                    data-event={`${source}_testimonial_${t.slug}`}
                     className="group mt-4 inline-flex items-center gap-1.5 text-[0.8rem] font-semibold text-brand dark:text-gold"
                   >
                     See the project

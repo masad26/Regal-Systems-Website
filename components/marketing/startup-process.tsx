@@ -2,22 +2,22 @@ const steps = [
   {
     step: "01",
     title: "Scope Sprint",
-    body: "A free, fixed-length discovery engagement that turns a rough idea into a real spec and a detailed report within 24 hours, not a sales call in disguise.",
+    body: "Free. Tell us what you want to build, and within 24 hours you get a written scope and a fixed price. Not a sales call in disguise.",
   },
   {
     step: "02",
     title: "Build",
-    body: "MVP development against the agreed scope. Fixed price band, fixed timeline, no surprise change orders.",
+    body: "We build the agreed scope in milestones you can check. The price only changes if you change the scope.",
   },
   {
     step: "03",
     title: "Launch",
-    body: "Shipped to production, app-store submission and QA handled end to end.",
+    body: "We test it, ship it to production and handle App Store and Google Play submission.",
   },
   {
     step: "04",
     title: "Scale",
-    body: "A Dedicated Product Team picks up iteration, or a scoped AI Feature Integration bolts onto what you shipped.",
+    body: "A dedicated team stays on for your next releases, or adds AI features to what you shipped.",
   },
 ];
 
@@ -34,7 +34,7 @@ export function StartupProcess() {
           </h2>
           <p className="text-text-muted text-pretty">
             Four stages, each one bookable on its own. You can stop after the
-            Scope Sprint with no obligation to continue.
+            free scope with no obligation to continue.
           </p>
         </div>
 

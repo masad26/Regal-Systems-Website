@@ -12,7 +12,7 @@ const models = [
     title: "Full-Cycle Build",
     subtitle: "For a concept that needs a studio behind it",
     points: [
-      "Concept through shipped, certified release",
+      "Concept through launch on Google Play and the App Store",
       "One accountable team across Unity, art, and QA",
       "Fixed milestones scoped before work starts",
     ],

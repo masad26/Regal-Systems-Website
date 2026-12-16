@@ -3,8 +3,8 @@ const models = [
     title: "Scope Sprint First",
     subtitle: "For founders without a locked spec yet",
     points: [
-      "A free, fixed-length discovery engagement",
-      "Ends in a real spec and a detailed report within 24 hours",
+      "Free, and back within 24 hours",
+      "A written scope and a fixed price for the build",
       "No obligation to continue past the sprint",
     ],
   },
@@ -12,7 +12,7 @@ const models = [
     title: "Full MVP Build",
     subtitle: "For founders ready to build now",
     points: [
-      "Fixed price band, fixed timeline, agreed scope",
+      "A price fixed before work starts, a real deadline, an agreed scope",
       "One accountable team from kickoff to launch",
       "Dedicated Product Team available to continue after ship",
     ],

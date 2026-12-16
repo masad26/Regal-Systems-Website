@@ -11,15 +11,28 @@ The two audiences get separate pillar pages, not one blended service page — mi
 
 ## Content gaps to build into the site
 
-1. **A real, structured pricing page.** 7 of 9 competitors hide pricing entirely, and the two exceptions (MobiDev, Asper Brothers) don't structure it for search. `/pricing` must ship with `FAQPage` schema, targeting cost queries ("app development cost startup," "mvp development cost breakdown") the whole field currently cedes to third-party directories.
+1. **A real, structured pricing page.** (Superseded 2026-12-16: the owner removed `/pricing`; prices now live on the homepage and offer pages.) 7 of 9 competitors hide pricing entirely, and the two exceptions (MobiDev, Asper Brothers) don't structure it for search. `/pricing` must ship with `FAQPage` schema, targeting cost queries ("app development cost startup," "mvp development cost breakdown") the whole field currently cedes to third-party directories.
 2. **Case studies as standalone, metric-titled pages.** Each case study is its own indexable page (never a modal or PDF), titled around the outcome — `"[Service] Case Study: [Metric] in [Timeframe]"` — not the client name. `Article` schema, metric in the meta description.
 3. **A self-serve cost estimator.** `/estimator` fills the missing low-commitment CTA and doubles as a link-worthy asset targeting "app development cost calculator"-style queries. `WebApplication` schema.
+
+## Keyword targets (Keyword Planner, US+UK+CA+AU, checked 2026-12-16)
+
+Pain-worded searches ("finish my unity game", "fix unity game bugs", "take over app development") have almost no volume. Keep pain language in the copy; put the searched phrase at the front of the page title and H1.
+
+| Page | Main phrase (monthly searches) |
+|---|---|
+| `/game-development-outsourcing` | game development company (1,300), unity game development company (140), outsource game development (140) |
+| `.../finish-unfinished-unity-game` | hire unity developer / unity developer for hire (170 each) |
+| `.../game-monetization-ads-in-app-purchases` | game monetization (260), mobile game monetization (90) |
+| `.../publish-game-google-play-app-store` | game porting services (50); "how to publish a game on google play" variants (~600 combined) suit a guide article |
+| `.../game-development-from-idea` | game development services / studio (390 each) |
+| `.../game-art-animation-vfx` | game art outsourcing (110, plus studio and companies variants) |
+| `/startup-app-development` + `/mvp-development` | mvp development (880), mvp development companies (480), mvp development services (390), mvp development cost (210, +600% YoY), mvp development for startups (210) |
 
 ## Schema by page type
 
 | Page | Schema | Why |
 |---|---|---|
-| `/pricing` | FAQPage | Surfaces price ranges directly in search results |
 | `/case-studies/*` | Article (+ reviewRating if scored) | Carries the quantified outcome into rich results |
 | `/game-development-outsourcing` | Service + Organization | Keeps the game-dev lane independently indexable |
 | `/startup-app-development` | Service + Organization | Keeps the startup lane independently indexable |
