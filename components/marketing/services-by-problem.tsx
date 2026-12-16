@@ -116,7 +116,16 @@ const laneStyles = {
   },
 };
 
-export function ServicesByProblem() {
+// With `lane`, only that lane's group renders (the lane pages), without the
+// link back to the lane page itself. `source` prefixes the analytics events.
+export function ServicesByProblem({
+  lane,
+  source = "home",
+}: {
+  lane?: Group["key"];
+  source?: string;
+}) {
+  const shown = lane ? groups.filter((g) => g.key === lane) : groups;
   return (
     <section id="services" aria-labelledby="services-heading" className="py-24">
       <div className="mx-auto max-w-6xl px-7">
@@ -137,10 +146,11 @@ export function ServicesByProblem() {
         </div>
 
         <div className="flex flex-col gap-14">
-          {groups.map((group) => {
+          {shown.map((group) => {
             const style = laneStyles[group.key];
             return (
               <div key={group.key}>
+                {!lane && (
                 <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                   <h3
                     className={`rounded-full px-3 py-1 font-mono text-[0.7rem] font-semibold tracking-[0.08em] uppercase ${style.tag}`}
@@ -157,6 +167,7 @@ export function ServicesByProblem() {
                     </span>
                   </Link>
                 </div>
+                )}
 
                 <ul
                   className={`grid gap-4 md:grid-cols-2 ${group.key === "game" ? "lg:grid-cols-3" : ""}`}
@@ -167,7 +178,7 @@ export function ServicesByProblem() {
                     <li key={p.key} className="reveal">
                       <Link
                         href={offer ? offerHref(offer) : group.href}
-                        data-event={`home_problem_${p.key}`}
+                        data-event={`${source}_problem_${p.key}`}
                         className={`group relative flex h-full flex-col overflow-hidden rounded-md border border-border bg-surface p-7 pl-8 transition-all duration-200 before:absolute before:inset-y-0 before:left-0 before:w-1 hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_18px_40px_-18px_color-mix(in_srgb,var(--gold)_55%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${style.bar}`}
                       >
                         <span className={`mb-5 flex h-11 w-11 items-center justify-center rounded-xl transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 ${style.icon}`}>
@@ -199,7 +210,7 @@ export function ServicesByProblem() {
                     <li className="reveal">
                       <Link
                         href="/estimator"
-                        data-event="home_problem_review_click"
+                        data-event={`${source}_problem_review_click`}
                         className="group flex h-full flex-col justify-between relative overflow-hidden rounded-md bg-navy p-7 text-white transition-all duration-200 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                       >
                         <div>

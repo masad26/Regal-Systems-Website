@@ -4,6 +4,9 @@ import { HeroEyebrow } from "@/components/marketing/hero-eyebrow";
 import { shippedGames, trackRecord } from "@/content/shipped-games";
 import { testimonials } from "@/content/testimonials";
 import { bookCallHref } from "@/config/contact";
+import { ProblemIcon } from "@/components/marketing/problem-icon";
+import { getOfferByKey, offerHref } from "@/content/problem-offers";
+import Link from "next/link";
 
 // Navy hero: the promise on the left, a floating wall of games we actually
 // shipped on the right. Badge figures come from content/shipped-games.ts so
@@ -11,6 +14,20 @@ import { bookCallHref } from "@/config/contact";
 
 const wall = shippedGames.slice(0, 9);
 const [downloads, liveGames] = trackRecord;
+
+// The five game problems, in a few words each, so a visitor can find theirs
+// in the first screen and go straight to its offer page. The full problem
+// cards further down say the same thing at length.
+const heroProblems = [
+  { key: "stuck", label: "Stuck or half-finished" },
+  { key: "not-earning", label: "Finished, not earning" },
+  { key: "not-in-stores", label: "Not in the stores yet" },
+  { key: "no-team", label: "Just an idea" },
+  { key: "art", label: "Need art or effects" },
+].flatMap((p) => {
+  const offer = getOfferByKey(p.key);
+  return offer ? [{ ...p, href: offerHref(offer) }] : [];
+});
 
 export function Hero() {
   return (
@@ -47,11 +64,54 @@ export function Hero() {
             </em>
           </h1>
 
-          <p className="mx-auto mb-9 max-w-xl text-lg leading-relaxed text-white/75 text-pretty lg:mx-0 animate-rise [animation-delay:480ms]">
-            Regal Systems takes over unfinished Unity projects, adds ads and
-            in-app purchases, and launches on Google Play and the App Store.
-            40+ projects delivered, with a fixed quote before any work starts.
+          <p className="mx-auto mb-7 max-w-xl text-lg leading-relaxed text-white/75 text-pretty lg:mx-0 animate-rise [animation-delay:480ms]">
+            We take over unfinished Unity projects, add ads and in-app
+            purchases, and launch on Google Play and the App Store.
           </p>
+
+          <div className="mb-9 animate-rise [animation-delay:560ms]">
+            <p
+              id="hero-problems-label"
+              className="mb-3 font-mono text-[0.72rem] font-semibold tracking-[0.12em] text-white/60 uppercase"
+            >
+              Where&rsquo;s your game at?
+            </p>
+            <ul
+              aria-labelledby="hero-problems-label"
+              className="flex flex-wrap justify-center gap-2 lg:justify-start"
+            >
+              {heroProblems.map((p) => (
+                <li key={p.key}>
+                  <Link
+                    href={p.href}
+                    data-event={`hero_problem_${p.key}`}
+                    className="group inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] py-2 pr-3.5 pl-2.5 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-px hover:border-gold-bright hover:bg-white/[0.12] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-bright"
+                  >
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/10 text-gold-bright">
+                      <ProblemIcon name={p.key} className="h-3.5 w-3.5" />
+                    </span>
+                    {p.label}
+                    <span
+                      aria-hidden="true"
+                      className="text-xs text-gold-bright transition-transform duration-200 group-hover:translate-x-0.5"
+                    >
+                      →
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-sm text-white/55">
+              Building an app or startup instead?{" "}
+              <Link
+                href="/startup-app-development"
+                data-event="hero_startup_click"
+                className="font-semibold text-white/85 underline underline-offset-4 hover:text-gold-bright"
+              >
+                See how we help founders
+              </Link>
+            </p>
+          </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3.5 lg:justify-start animate-rise [animation-delay:640ms]">
             <Button href="/estimator" variant="gold-bright" arrow event="hero_review_click">

@@ -14,7 +14,7 @@ app/
     page.tsx                       // home
     game-development-outsourcing/page.tsx
     startup-app-development/page.tsx
-    pricing/page.tsx
+    // pricing/ was removed 2026-12-16 (prices live on the homepage and offer pages)
     case-studies/[slug]/page.tsx
     blog/[slug]/page.tsx
     estimator/page.tsx             // 'use client' form, server action submit
@@ -43,7 +43,7 @@ lib/
 | `CaseStudies` | title, lane (game/startup), metric, timeframe, teamSize, quote, clientLogo, body, slug | `/case-studies`, `/case-studies/[slug]`, lane pillar pages |
 | `BlogPosts` | title, slug, author, publishedDate, body, seoDescription | `/blog`, `/blog/[slug]` |
 | `Testimonials` | quote, name, title, company, lane, logo | Home, both lane pillar pages |
-| `PricingBands` | serviceLine, priceLabel, rangeLow, rangeHigh, description | `/pricing` (FAQPage schema), `/estimator`'s output logic |
+| `PricingBands` | serviceLine, priceLabel, rangeLow, rangeHigh, description | Homepage pricing cards, offer pages (`/pricing` was removed 2026-12-16) |
 | `Media` | file, altText (required), caption | All of the above |
 
 ## Data access

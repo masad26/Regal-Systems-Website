@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ProblemIcon } from "@/components/marketing/problem-icon";
 import { CaseStudyCard } from "@/components/marketing/case-study-card";
 import { getCaseStudyBySlug } from "@/content/case-studies";
-import { auditOffer } from "@/config/d1-audit";
+import { contactEmail } from "@/config/contact";
 import {
   laneBase,
   offerGuarantee,
@@ -368,8 +368,8 @@ export function ProblemOfferPage({ offer }: { offer: ProblemOffer }) {
           </Button>
           <p className="mt-6 text-sm text-white/60">
             Rather ask one question first?{" "}
-            <a href={`mailto:${auditOffer.contactEmail}`} data-event={ev("email")} className="font-semibold text-gold-bright hover:underline">
-              Email {auditOffer.contactEmail}
+            <a href={`mailto:${contactEmail}`} data-event={ev("email")} className="font-semibold text-gold-bright hover:underline">
+              Email {contactEmail}
             </a>
           </p>
         </div>

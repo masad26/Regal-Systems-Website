@@ -11,9 +11,6 @@ const staticRoutes = [
   "/case-studies",
   SCARY_NEIGHBOR_HREF,
   "/estimator",
-  "/puzzle",
-  "/d1-fix",
-  "/d1-audit",
   "/privacy",
 ];
 

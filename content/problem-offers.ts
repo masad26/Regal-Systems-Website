@@ -115,10 +115,10 @@ export const problemOffers: ProblemOffer[] = [
     serviceName: "Co-Development & Production Support",
     pain: "My game is stuck or half-finished.",
     shortName: "Finish a stuck game",
-    metaTitle: "Finish Your Unfinished Unity Game",
+    metaTitle: "Hire a Unity Developer to Finish Your Game",
     metaDescription:
-      "Unity game stuck or half-finished? Send the project and get a free Rescue Plan in 24 hours: what's broken, what to keep, and a fixed price to finish it.",
-    headline: "Get your half-finished Unity game finished and launched, without starting over",
+      "Unity game stuck or half-finished? Hire a Unity developer who takes it over. Free Rescue Plan in 24 hours: what's broken, what to keep, and a fixed price.",
+    headline: "Hire a Unity developer to finish and launch your game, without starting over",
     subhead:
       "Send us the project. Within 24 hours you get a written Rescue Plan: what's broken, what's worth keeping, and a fixed price to finish it. Free, and yours to keep.",
     entry: {
@@ -203,8 +203,8 @@ export const problemOffers: ProblemOffer[] = [
     shortName: "Make a game earn",
     metaTitle: "Mobile Game Monetization: Ads and In-App Purchases",
     metaDescription:
-      "Game live but not earning? Get a free Revenue Leak Report in 24 hours: where players quit, where ads and in-app purchases are missing, and a fixed price to fix it.",
-    headline: "Turn the game you already finished into one that pays you back",
+      "Mobile game monetization for a live game that isn't earning. Free Revenue Leak Report in 24 hours: where players quit and where ads and purchases are missing.",
+    headline: "Mobile game monetization that turns your finished game into one that pays you back",
     subhead:
       "Send us the store link or a build. Within 24 hours you get a written report on where your game loses money, and a fixed price to fix it. Free.",
     entry: {
@@ -287,10 +287,10 @@ export const problemOffers: ProblemOffer[] = [
     serviceName: "Porting & QA",
     pain: "It's ready, but it isn't in the stores yet.",
     shortName: "Get a game into the stores",
-    metaTitle: "Publish Your Game on Google Play and the App Store",
+    metaTitle: "Game Porting and Publishing on Google Play and App Store",
     metaDescription:
-      "Finished game not in the stores yet? Get a free Store-Readiness Check in 24 hours, then porting and submission for a flat $1,000 when the build is ready.",
-    headline: "Get your finished game live on Google Play and the App Store",
+      "Game porting services for finished games. Get a free Store-Readiness Check in 24 hours, then porting and Google Play and App Store submission for a flat $1,000.",
+    headline: "Game porting and publishing: get your finished game live on Google Play and the App Store",
     subhead:
       "Send us the build. Within 24 hours you get a written list of everything that would get it rejected, and the price to launch it. Free.",
     entry: {
@@ -373,10 +373,10 @@ export const problemOffers: ProblemOffer[] = [
     serviceName: "Full-Cycle Game Development",
     pain: "I have a game idea, but no team.",
     shortName: "Build a game from an idea",
-    metaTitle: "Build Your Game Idea, at a Fixed Price",
+    metaTitle: "Game Development Services: Your Idea at a Fixed Price",
     metaDescription:
-      "Have a game idea but no team? Get a free Game Plan in 24 hours, then a Unity prototype in 4 weeks from $5,000, at a price fixed before work starts.",
-    headline: "Go from game idea to a playable build, at a price fixed before we start",
+      "Game development services for an idea with no team. Free Game Plan in 24 hours, then a Unity prototype in 4 weeks from $5,000, at a price fixed up front.",
+    headline: "Game development services that take your idea to a playable build, at a price fixed before we start",
     subhead:
       "Send us the idea. Within 24 hours you get a written Game Plan: the core loop, what goes in the first version, which tier fits and the fixed price. Free.",
     entry: {
@@ -460,10 +460,10 @@ export const problemOffers: ProblemOffer[] = [
     serviceName: "Art, Animation & VFX",
     pain: "I need art, animation or effects.",
     shortName: "Get game art",
-    metaTitle: "Game Art, Animation and VFX, Priced per Asset",
+    metaTitle: "Game Art Outsourcing: Art, Animation and VFX per Asset",
     metaDescription:
-      "Need game art, animation or VFX without a full build? Get a free Art Brief and Quote in 24 hours: an asset list, style notes and a fixed price per asset.",
-    headline: "Get the art your game needs, priced per asset before anyone draws a line",
+      "Game art outsourcing without a full build: art, animation and VFX. Get a free Art Brief and Quote in 24 hours, with a fixed price per asset.",
+    headline: "Game art outsourcing, priced per asset before anyone draws a line",
     subhead:
       "Send us your references. Within 24 hours you get an asset list, style notes and a fixed price per asset. Free.",
     entry: {
@@ -545,10 +545,10 @@ export const problemOffers: ProblemOffer[] = [
     serviceName: "MVP Development",
     pain: "I have a startup idea and need a first version.",
     shortName: "Build your first version",
-    metaTitle: "MVP Development at a Fixed Price and Date",
+    metaTitle: "MVP Development for Startups at a Fixed Price and Date",
     metaDescription:
-      "Need the first version of your startup? Get a free Product Scope Sprint in 24 hours, then an MVP from $8,000 in 6 weeks, at a price fixed before work starts.",
-    headline: "Launch the first version of your product at a price and a date you know up front",
+      "MVP development for startups. Free Product Scope Sprint in 24 hours, then an MVP from $8,000 in 6 weeks. MVP development cost fixed before work starts.",
+    headline: "MVP development for startups: launch your first version at a price and a date you know up front",
     subhead:
       "Send us the idea. Within 24 hours you get a Product Scope report: features, timeline and a fixed price. Free, and yours to keep.",
     entry: {
@@ -632,7 +632,7 @@ export const problemOffers: ProblemOffer[] = [
     serviceName: "Dedicated Product Team & AI Features",
     pain: "My product is live and needs more hands.",
     shortName: "Add developers to your product",
-    metaTitle: "Dedicated Product Team for Startups, by the Hour",
+    metaTitle: "Dedicated App Developers for Startups, by the Hour",
     metaDescription:
       "Product live and backlog growing? Get a free Release Plan in 24 hours, then developers who join your team at $30/hour, with AI features quoted per feature.",
     headline: "Ship your next releases faster, without hiring a full-time team",

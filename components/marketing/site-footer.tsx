@@ -25,7 +25,7 @@ const columns = [
     title: "Studio",
     links: [
       { label: "Case Studies", href: "/case-studies" },
-      { label: "Estimator", href: "/estimator" },
+      { label: "Free project review", href: "/estimator" },
       { label: "Email us", href: "mailto:contact@regalsystemstech.com" },
     ],
   },
@@ -46,8 +46,8 @@ export function SiteFooter() {
             />
             <p className="max-w-64 text-sm leading-relaxed text-[#8489a8]">
               Coding your ideas: outsourced game development for indie
-              studios, and product development for founders, both priced
-              upfront.
+              studios, and product development for founders, with a fixed
+              quote before any work starts.
             </p>
           </div>
           {columns.map((col) => (

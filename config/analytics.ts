@@ -16,7 +16,12 @@ export const analyticsEnabled =
   process.env.NODE_ENV === "production" ||
   process.env.NEXT_PUBLIC_POSTHOG_DEV === "1";
 
-// Google Ads conversion tracking for /d1-audit. All values are public and come
+// UNUSED since 2026-12-16: /d1-audit, the only page that rendered
+// <GoogleAdsTag />, was removed, so no page loads Google's tag now. The code
+// (components/analytics/google-ads-tag.tsx, lib/analytics/google-ads.ts) is
+// kept for moving conversion tracking to the free review form; update the
+// privacy page when it goes live again.
+// Google Ads conversion tracking (originally for /d1-audit). All values are public and come
 // from the conversion actions' event snippets in Google Ads (send_to:
 // 'AW-XXXXXXXXXX/label'). While the id or auditRequestLabel is empty, no Google
 // code loads and the CSP in next.config.ts stays closed to Google.

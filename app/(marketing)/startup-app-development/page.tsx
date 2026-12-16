@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { StartupHero } from "@/components/marketing/startup-hero";
 import { StartupProcess } from "@/components/marketing/startup-process";
-import { StartupServices } from "@/components/marketing/startup-services";
+import { ServicesByProblem } from "@/components/marketing/services-by-problem";
 import { StartupEngagement } from "@/components/marketing/startup-engagement";
+import { GameDevCaseStudies } from "@/components/marketing/game-dev-case-studies";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { JsonLd } from "@/lib/seo/json-ld";
@@ -14,7 +15,7 @@ export function generateMetadata(): Metadata {
   return {
     title: "MVP Development Agency for Startups | Product Scope Sprints",
     description:
-      "Scoped MVP development for startups with a stated price band and a real deadline. Product Scope Sprints, Dedicated Product Teams, and AI Feature Integration, priced upfront.",
+      "MVP development for startups at a stated price and a real deadline. Start with a free Product Scope Sprint: a written scope and fixed price within 24 hours.",
     alternates: { canonical: "/startup-app-development" },
   };
 }
@@ -24,13 +25,13 @@ const services = [
     name: "MVP Development",
     serviceType: "MVP development agency for startups",
     description:
-      "A scoped build against a fixed price band and a real deadline, not an open-ended hourly estimate.",
+      "A scoped build at a price fixed before work starts and a real deadline, not an open-ended hourly bill.",
   },
   {
     name: "Product Scope Sprint",
     serviceType: "Product scope sprint for startups",
     description:
-      "A fixed-length, paid discovery engagement that turns a rough idea into a real spec and a real estimate before you commit to a build.",
+      "A free scope report, back within 24 hours, that turns a rough idea into a written spec and a fixed price before you commit to a build.",
   },
   {
     name: "Dedicated Product Team",
@@ -52,9 +53,10 @@ export default function StartupAppDevelopmentPage() {
       <SiteHeader />
       <main id="main-content">
         <StartupHero />
+        <ServicesByProblem lane="startup" source="startup" />
         <StartupProcess />
-        <StartupServices />
         <StartupEngagement />
+        <GameDevCaseStudies lane="startup" />
         <CtaBand lane="startup" />
       </main>
       <SiteFooter />
