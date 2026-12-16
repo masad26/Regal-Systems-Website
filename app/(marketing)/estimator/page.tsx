@@ -3,6 +3,7 @@ import Image from "next/image";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { EstimatorForm } from "@/components/marketing/estimator-form";
+import { GoogleAdsTag } from "@/components/analytics/google-ads-tag";
 import { CountUp } from "@/components/marketing/count-up";
 import { JsonLd } from "@/lib/seo/json-ld";
 import { organizationSchema } from "@/lib/seo/organization";
@@ -141,6 +142,8 @@ export default async function EstimatorPage({ searchParams }: Props) {
         </section>
       </main>
       <SiteFooter />
+      {/* The review form reports Google Ads conversions (config/analytics.ts). */}
+      <GoogleAdsTag />
       <JsonLd data={[organizationSchema(), webApplicationSchema()]} />
     </>
   );

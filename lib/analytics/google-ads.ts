@@ -46,19 +46,10 @@ export function syncGoogleAds() {
   document.head.appendChild(script);
 }
 
-/** Tells Google Ads that an audit request was really submitted. */
-export function reportAuditRequest() {
+/** Tells Google Ads that a project review request was really sent. */
+export function reportReviewRequest() {
   if (!loaded || !canTrack()) return;
   gtag("event", "conversion", {
-    send_to: `${GOOGLE_ADS.id}/${GOOGLE_ADS.auditRequestLabel}`,
-  });
-}
-
-/** Tells Google Ads that a visitor clicked through to book a call. */
-export function reportBookCall() {
-  if (!loaded || !canTrack() || !GOOGLE_ADS.bookCallLabel) return;
-  gtag("event", "conversion", {
-    send_to: `${GOOGLE_ADS.id}/${GOOGLE_ADS.bookCallLabel}`,
-    transport_type: "beacon",
+    send_to: `${GOOGLE_ADS.id}/${GOOGLE_ADS.reviewRequestLabel}`,
   });
 }

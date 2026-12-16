@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { ProblemOfferPage } from "@/components/marketing/problem-offer";
+import { GoogleAdsTag } from "@/components/analytics/google-ads-tag";
 import { JsonLd } from "@/lib/seo/json-ld";
 import { organizationSchema } from "@/lib/seo/organization";
 import { serviceSchema } from "@/lib/seo/service";
@@ -49,6 +50,8 @@ export function problemOfferRoute(lane: Lane) {
           <ProblemOfferPage offer={offer} />
         </main>
         <SiteFooter />
+        {/* Google Ads campaigns land on these pages (config/analytics.ts). */}
+        <GoogleAdsTag />
         <JsonLd
           data={[
             organizationSchema(),

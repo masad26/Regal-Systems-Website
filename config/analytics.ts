@@ -16,25 +16,23 @@ export const analyticsEnabled =
   process.env.NODE_ENV === "production" ||
   process.env.NEXT_PUBLIC_POSTHOG_DEV === "1";
 
-// UNUSED since 2026-12-16: /d1-audit, the only page that rendered
-// <GoogleAdsTag />, was removed, so no page loads Google's tag now. The code
-// (components/analytics/google-ads-tag.tsx, lib/analytics/google-ads.ts) is
-// kept for moving conversion tracking to the free review form; update the
-// privacy page when it goes live again.
-// Google Ads conversion tracking (originally for /d1-audit). All values are public and come
-// from the conversion actions' event snippets in Google Ads (send_to:
-// 'AW-XXXXXXXXXX/label'). While the id or auditRequestLabel is empty, no Google
-// code loads and the CSP in next.config.ts stays closed to Google.
-// - auditRequestLabel: "D1 Retention - Website Lead Form" (request sent).
-// - bookCallLabel: "D1 Book call click" (clicked the booking link). A softer
-//   signal used only by the D1 campaign's custom goal; empty turns it off.
+// Google Ads conversion tracking for the free project review (since
+// 2026-12-16; it was on /d1-audit before that offer was retired). Loaded by
+// <GoogleAdsTag /> on the offer pages ads link to and on /estimator, where the
+// form lives. All values are public and come from the conversion action's event
+// snippet in Google Ads (send_to: 'AW-XXXXXXXXXX/label'). While the id or
+// reviewRequestLabel is empty, no Google code loads and the CSP in
+// next.config.ts stays closed to Google.
+// - reviewRequestLabel: the conversion action "D1 Retention - Website Lead
+//   Form" in account 824-055-9594, reused for review requests (fires once the
+//   server has accepted the request).
+// Keep the privacy page (app/(marketing)/privacy) in step with this.
 export const GOOGLE_ADS = {
   id: "AW-816530279",
-  auditRequestLabel: "P8I3CLK1p8QdEOeGrYUD",
-  bookCallLabel: "Rjr-CKH9nccdEOeGrYUD",
+  reviewRequestLabel: "P8I3CLK1p8QdEOeGrYUD",
 };
 export const googleAdsConfigured = Boolean(
-  GOOGLE_ADS.id && GOOGLE_ADS.auditRequestLabel,
+  GOOGLE_ADS.id && GOOGLE_ADS.reviewRequestLabel,
 );
 
 // First-touch attribution, saved once per browser so a lead who comes back

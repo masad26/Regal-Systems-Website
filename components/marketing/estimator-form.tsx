@@ -1,11 +1,14 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
+import posthog from "posthog-js";
 import {
   submitEstimatorRequest,
   type EstimatorState,
 } from "@/app/(marketing)/estimator/actions";
 import { NOT_SURE, getOfferByKey, getOffersByLane } from "@/content/problem-offers";
+import { reportReviewRequest } from "@/lib/analytics/google-ads";
+import { LEAD_CONTEXT_FIELDS, fillLeadContext } from "@/lib/analytics/lead-context";
 
 // Free project review form: name, email, the problem they're facing (one of
 // our offers), and optional details. Picking a problem shows what its free
@@ -79,6 +82,18 @@ export function EstimatorForm({ initialOffer }: { initialOffer?: string }) {
   const [problem, setProblem] = useState(initialOffer ?? "");
   const offer = getOfferByKey(problem);
 
+  // Fires only once the server has accepted the request: a Google Ads
+  // conversion (if the visitor allows tracking) and a PostHog event.
+  useEffect(() => {
+    if (state.status === "success" && state.offer) {
+      reportReviewRequest();
+      if (posthog.__loaded) posthog.capture("review_request_submitted", { offer: state.offer });
+    }
+    if (state.status === "error" && state.error && posthog.__loaded) {
+      posthog.capture("review_form_error", { error: state.error });
+    }
+  }, [state]);
+
   if (state.status === "success") return <Success state={state} />;
 
   const buttonLabel = offer
@@ -86,7 +101,15 @@ export function EstimatorForm({ initialOffer }: { initialOffer?: string }) {
     : "Get my free project review";
 
   return (
-    <form action={formAction} className="flex flex-col gap-5">
+    <form
+      action={formAction}
+      onSubmit={(e) => fillLeadContext(e.currentTarget)}
+      className="flex flex-col gap-5"
+    >
+      {/* Where this visitor first came from, for the lead email. */}
+      {LEAD_CONTEXT_FIELDS.map((name) => (
+        <input key={name} type="hidden" name={name} defaultValue="" />
+      ))}
       <input
         type="text"
         name="company_website"

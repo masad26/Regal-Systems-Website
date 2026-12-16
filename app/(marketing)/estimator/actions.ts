@@ -2,6 +2,7 @@
 
 import { sendLeadEmail } from "@/lib/email/resend";
 import { getOfferByKey, NOT_SURE } from "@/content/problem-offers";
+import { leadContextLines } from "@/lib/analytics/lead-context-lines";
 
 // Free project review: four fields since 2026-12-15 (name, email, the problem
 // they're facing, optional details). The problem is one of the offers in
@@ -55,6 +56,7 @@ export async function submitEstimatorRequest(
         { label: "Offer", value: offer ? offer.entry.name : "Free project review" },
         { label: "Service", value: offer ? offer.serviceName : "-" },
         { label: "About the project", value: details || "-" },
+        ...leadContextLines(formData),
       ],
     });
   } catch {
