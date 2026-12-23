@@ -7,7 +7,7 @@ import { CookieSettingsLink } from "@/components/analytics/cookie-settings-link"
 // Keep this page in step with what the site actually does: the forms
 // (lib/email/resend.ts), analytics and consent (config/analytics.ts,
 // lib/analytics/), and hosting. Update LAST_UPDATED when it changes.
-const LAST_UPDATED = "17 December 2026";
+const LAST_UPDATED = "23 December 2026";
 const CONTACT_EMAIL = "contact@regalsystemstech.com";
 
 export function generateMetadata(): Metadata {
@@ -64,7 +64,7 @@ const storage = [
     name: "_gcl_*",
     type: "Cookie and browser storage",
     purpose:
-      "Google Ads: remembers that you arrived from one of our ads, so we can tell which ads lead to project review requests. Set only on our offer pages and the review form.",
+      "Google Ads: remembers that you arrived from one of our ads, so we can tell which ads lead to project review requests and sale signups. Set only on our offer pages, the sale page and the review form.",
     kept: "Up to 90 days",
     needsConsent: "Yes, where the law requires it",
   },
@@ -110,7 +110,9 @@ export default function PrivacyPage() {
             <p>
               When you fill in our free project review form, we receive what
               you type: your name, email address, the problem you&rsquo;re
-              facing and any details about your project you choose to add.
+              facing and any details about your project you choose to add. The
+              New Year sale signup form asks for your name, your email address,
+              a link to your game and any details you choose to add.
             </p>
             <p>
               The request email we receive also includes how you found us (the
@@ -135,9 +137,9 @@ export default function PrivacyPage() {
               form field is hidden in recordings.
             </p>
             <p>
-              Our offer pages and the review form also use Google Ads
+              Our offer pages, sale page and review form also use Google Ads
               conversion tracking. If you arrive from one of our ads and send a
-              review request, Google is told that the request happened, along
+              review request or a sale signup, Google is told that it happened, along
               with the ad click, your IP address and your browser details. We
               don&rsquo;t send Google anything you type into the form, and we
               don&rsquo;t use it to show you ads later.

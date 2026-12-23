@@ -15,7 +15,8 @@
 //   cost before it's paid for; the free plan is the client's to keep either way.
 // - Bonuses on every offer: 14 days of free fixes after delivery (bugs in our
 //   own work), and Firebase analytics plus crash reporting set up (not on art).
-// - No capacity limit or other scarcity is shown.
+// - No capacity limit or other scarcity is shown. (The one exception is the New
+//   Year sale, 5 spots until December 31, 2026: config/new-year-sale.ts.)
 // Don't add guarantees, bonuses, deadlines or limits without asking the owner.
 // No em dashes: this is visitor copy.
 

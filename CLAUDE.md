@@ -90,6 +90,13 @@ app/
                                           # ?service=<value> links map to an offer (offerKeyForService). Lead email: Problem, Offer, Service,
                                           # details. Page: navy-deep hero, steps, a client quote, count-up track record; success screen
                                           # has a gold tick burst (honeypot submit shows it without sending, handy for testing)
+    new-year-sale/
+      page.tsx, actions.ts                # New Year Flash Sale landing page for Google Ads (2026-12-23, temporary, noindex, not in the sitemap or
+                                          # nav): first 5 signups before Dec 31 get 5 items free, no paid project needed. The signup counter is
+                                          # edited by hand: SIGNUPS_DONE in config/new-year-sale.ts, then push to main. The form
+                                          # (components/marketing/new-year-sale-form.tsx) closes itself at 5 or at the deadline and reports the
+                                          # same Google Ads conversion as /estimator. Items and prices must match the ad creatives.
+                                          # Delete the page, config, form and og image once the sale is over, with a redirect to /estimator
     privacy/
       page.tsx                            # privacy policy: forms (Resend), PostHog analytics + recordings, cookie/storage table, processors, rights.
                                           # Must stay in step with what the site actually collects; bump LAST_UPDATED when it changes.
