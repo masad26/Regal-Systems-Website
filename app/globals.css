@@ -251,3 +251,82 @@ body {
     background-size: 100% 0.42em;
   }
 }
+
+/* ---------- Winter theme (components/marketing/winter.tsx, config/winter.ts) ---------- */
+
+@keyframes winter-in {
+  from { opacity: 0; }
+}
+.winter-in {
+  animation: winter-in 1.2s ease-out;
+}
+
+/* Each layer is one repeating tile of flakes that slides by exactly one tile,
+   so it loops without a seam and only ever animates transform. */
+@keyframes winter-fall {
+  to { transform: translate3d(var(--drift), var(--tile), 0); }
+}
+.winter-snow {
+  position: absolute;
+  inset: calc(var(--tile) * -1);
+  background-size: var(--tile) var(--tile);
+  animation: winter-fall linear infinite;
+}
+.winter-snow-far {
+  --tile: 310px;
+  --drift: 0px;
+  animation-duration: 26s;
+  background-image:
+    radial-gradient(circle at 289px 241px, rgb(255 255 255 / 0.42) 0.9px, transparent 2.0px),
+    radial-gradient(circle at 303px 100px, rgb(255 255 255 / 0.42) 0.9px, transparent 2.0px),
+    radial-gradient(circle at 265px 246px, rgb(255 255 255 / 0.42) 0.8px, transparent 1.7px),
+    radial-gradient(circle at 99px 52px, rgb(255 255 255 / 0.42) 0.9px, transparent 2.1px),
+    radial-gradient(circle at 75px 49px, rgb(255 255 255 / 0.42) 0.9px, transparent 2.0px),
+    radial-gradient(circle at 25px 206px, rgb(255 255 255 / 0.42) 0.9px, transparent 2.0px),
+    radial-gradient(circle at 84px 11px, rgb(255 255 255 / 0.42) 1.1px, transparent 2.4px),
+    radial-gradient(circle at 36px 34px, rgb(255 255 255 / 0.42) 1.0px, transparent 2.3px),
+    radial-gradient(circle at 126px 18px, rgb(255 255 255 / 0.42) 0.7px, transparent 1.6px);
+}
+.winter-snow-mid {
+  --tile: 430px;
+  --drift: 430px;
+  animation-duration: 24s;
+  background-image:
+    radial-gradient(circle at 172px 230px, rgb(255 255 255 / 0.4) 1.5px, transparent 3.4px),
+    radial-gradient(circle at 105px 270px, rgb(255 255 255 / 0.4) 1.4px, transparent 3.2px),
+    radial-gradient(circle at 154px 259px, rgb(255 255 255 / 0.4) 1.3px, transparent 2.8px),
+    radial-gradient(circle at 47px 238px, rgb(255 255 255 / 0.4) 1.2px, transparent 2.6px),
+    radial-gradient(circle at 213px 287px, rgb(255 255 255 / 0.4) 1.5px, transparent 3.3px),
+    radial-gradient(circle at 47px 367px, rgb(255 255 255 / 0.4) 1.6px, transparent 3.6px),
+    radial-gradient(circle at 392px 121px, rgb(255 255 255 / 0.4) 1.3px, transparent 2.9px),
+    radial-gradient(circle at 20px 40px, rgb(255 255 255 / 0.4) 1.4px, transparent 3.1px);
+}
+.winter-snow-near {
+  --tile: 610px;
+  --drift: -610px;
+  animation-duration: 22s;
+  background-image:
+    radial-gradient(circle at 117px 417px, rgb(255 255 255 / 0.32) 2.3px, transparent 5.2px),
+    radial-gradient(circle at 303px 401px, rgb(255 255 255 / 0.32) 2.0px, transparent 4.4px),
+    radial-gradient(circle at 23px 6px, rgb(255 255 255 / 0.32) 1.9px, transparent 4.3px),
+    radial-gradient(circle at 59px 487px, rgb(255 255 255 / 0.32) 2.1px, transparent 4.6px),
+    radial-gradient(circle at 412px 435px, rgb(255 255 255 / 0.32) 2.2px, transparent 4.9px),
+    radial-gradient(circle at 209px 282px, rgb(255 255 255 / 0.32) 1.9px, transparent 4.3px);
+}
+
+@keyframes winter-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.winter-twinkle {
+  animation: winter-twinkle 4s ease-in-out infinite;
+}
+
+/* Reduced motion: the snow and lights stay, but hold still. */
+@media (prefers-reduced-motion: reduce) {
+  .winter-in,
+  .winter-snow,
+  .winter-twinkle {
+    animation: none !important;
+  }
+}

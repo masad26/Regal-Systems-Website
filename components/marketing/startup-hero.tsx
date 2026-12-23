@@ -1,3 +1,4 @@
+import { WinterScene } from "@/components/marketing/winter";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { bookCallHref } from "@/config/contact";
@@ -21,6 +22,7 @@ export function StartupHero() {
 
   return (
     <section className="relative isolate overflow-hidden bg-navy-deep text-white">
+      <WinterScene lights snow ground="var(--bg)" />
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(ellipse_75%_70%_at_50%_20%,black_30%,transparent_85%)]"

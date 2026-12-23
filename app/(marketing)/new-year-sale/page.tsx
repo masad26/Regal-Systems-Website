@@ -1,3 +1,4 @@
+import { WinterScene } from "@/components/marketing/winter";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { SiteFooter } from "@/components/marketing/site-footer";
@@ -78,7 +79,8 @@ export default function NewYearSalePage() {
     <>
       <SiteHeader />
       <main id="main-content">
-        <section className="bg-navy-deep py-14 text-white sm:py-20">
+        <section className="relative isolate overflow-hidden bg-navy-deep py-14 text-white sm:py-20">
+          <WinterScene lights />
           <div className="mx-auto grid max-w-6xl items-start gap-x-16 gap-y-10 px-5 sm:px-7 lg:grid-cols-[1.05fr_1fr]">
             <div>
               <p className="mb-4 text-lg font-bold text-gold-bright">New Year Flash Sale</p>

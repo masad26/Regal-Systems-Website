@@ -1,3 +1,4 @@
+import { WinterScene } from "@/components/marketing/winter";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteHeader } from "@/components/marketing/site-header";
@@ -49,6 +50,7 @@ export default async function EstimatorPage({ searchParams }: Props) {
       <SiteHeader />
       <main id="main-content">
         <section className="relative isolate overflow-hidden bg-navy-deep py-14 text-white sm:py-20">
+          <WinterScene lights />
           <div aria-hidden="true" className="absolute -top-40 -left-40 -z-10 h-[620px] w-[620px] rounded-full bg-gold-bright/15 blur-3xl" />
           <div aria-hidden="true" className="absolute -right-40 -bottom-60 -z-10 h-[620px] w-[620px] rounded-full bg-navy blur-3xl" />
           <div

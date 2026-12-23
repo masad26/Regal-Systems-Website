@@ -1,3 +1,4 @@
+import { SnowCap, WinterScene } from "@/components/marketing/winter";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { HeroEyebrow } from "@/components/marketing/hero-eyebrow";
@@ -32,6 +33,7 @@ const heroProblems = [
 export function Hero() {
   return (
     <section className="relative isolate overflow-hidden bg-navy-deep text-white">
+      <WinterScene lights snow ground="var(--bg)" />
       {/* Atmosphere: soft gold and navy glows over a faint grid. */}
       <div
         aria-hidden="true"
@@ -155,7 +157,7 @@ export function Hero() {
               {wall.map((g, i) => (
                 <div
                   key={g.icon}
-                  className="animate-float"
+                  className="relative animate-float"
                   style={{ animationDelay: `${(i % 3) * -1.6 - Math.floor(i / 3) * 0.9}s` }}
                 >
                   <div
@@ -173,6 +175,7 @@ export function Hero() {
                       className="aspect-square h-auto w-full"
                     />
                   </div>
+                  {i % 2 === 0 && i !== 4 && <SnowCap flip={i % 4 === 0} />}
                 </div>
               ))}
             </div>
