@@ -1,3 +1,4 @@
+import { WinterScene } from "@/components/marketing/winter";
 import { Button } from "@/components/ui/button";
 import { contactEmail, bookingUrl } from "@/config/contact";
 
@@ -31,8 +32,9 @@ export function CtaBand({ lane = "game" }: { lane?: "game" | "startup" }) {
   return (
     <section
       aria-labelledby="cta-band-heading"
-      className="relative overflow-hidden bg-navy-deep py-24 text-white"
+      className="relative isolate overflow-hidden bg-navy-deep py-24 text-white"
     >
+      <WinterScene snow ground="#0c0f1e" />
       <div
         aria-hidden="true"
         className="absolute top-1/2 left-1/2 h-[900px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full"

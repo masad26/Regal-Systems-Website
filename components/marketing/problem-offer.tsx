@@ -1,3 +1,4 @@
+import { WinterScene } from "@/components/marketing/winter";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ProblemIcon } from "@/components/marketing/problem-icon";
@@ -49,6 +50,7 @@ export function ProblemOfferPage({ offer }: { offer: ProblemOffer }) {
     <>
       {/* ── Hero: pain, dream outcome, the free first step ─────────────── */}
       <section className="relative isolate overflow-hidden bg-navy-deep pt-10 pb-20 text-white sm:pb-24">
+        <WinterScene lights snow ground="var(--bg)" />
         <div aria-hidden="true" className="absolute -top-40 right-[-10%] -z-10 h-[560px] w-[560px] rounded-full bg-gold-bright/15 blur-3xl" />
         <div aria-hidden="true" className="absolute -bottom-60 -left-40 -z-10 h-[520px] w-[520px] rounded-full bg-navy blur-3xl" />
 
